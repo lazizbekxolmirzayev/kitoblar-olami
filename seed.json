@@ -24,7 +24,7 @@
    "title": "Jinoyat va jazo",
    "author": "Fyodor Dostoyevskiy",
    "summary": "Talaba Raskolnikovning jinoyati va vijdon azobi haqida teran psixologik asar.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780143058144-L.jpg?default=false",
+   "cover": "/static/muqovalar/3.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/2554"
   },
   {
@@ -42,7 +42,7 @@
    "title": "Chol va dengiz",
    "author": "Ernest Xeminguey",
    "summary": "Keksa baliqchining ulkan baliq bilan kurashi — matonat haqida hikoya.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780684801223-L.jpg?default=false",
+   "cover": "/static/muqovalar/5.jpg",
    "read_url": ""
   },
   {
@@ -51,7 +51,7 @@
    "title": "Kichkina shahzoda",
    "author": "Antuan de Sent-Ekzyuperi",
    "summary": "Do‘stlik va mehr haqida kattalarga ham, bolalarga ham atalgan falsafiy ertak.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg?default=false",
+   "cover": "/static/muqovalar/6.jpg",
    "read_url": ""
   },
   {
@@ -96,7 +96,7 @@
    "title": "Tez va sekin fikrlash",
    "author": "Daniel Kaneman",
    "summary": "Tezkor sezgi va sekin mulohaza qarorlarimizga qanday ta’sir qilishi haqida.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg?default=false",
+   "cover": "/static/muqovalar/11.jpg",
    "read_url": ""
   },
   {
@@ -105,7 +105,7 @@
    "title": "Kod",
    "author": "Charlz Petzold",
    "summary": "Kompyuter oddiy signallardan qanday qurilishini bosqichma-bosqich tushuntiradi.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780735611313-L.jpg?default=false",
+   "cover": "/static/muqovalar/12.jpg",
    "read_url": ""
   },
   {
@@ -114,7 +114,7 @@
    "title": "Vaqtning qisqacha tarixi",
    "author": "Stiven Xoking",
    "summary": "Koinot, qora tuynuklar va vaqt haqida ommabop bayon.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780553380163-L.jpg?default=false",
+   "cover": "/static/muqovalar/13.jpg",
    "read_url": ""
   },
   {
@@ -123,7 +123,7 @@
    "title": "Masalani qanday yechish kerak",
    "author": "Dyord Poya",
    "summary": "Masalani tushunish, reja tuzish va tekshirishni o‘rgatuvchi qo‘llanma.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780691164076-L.jpg?default=false",
+   "cover": "/static/muqovalar/14.jpg",
    "read_url": ""
   },
   {

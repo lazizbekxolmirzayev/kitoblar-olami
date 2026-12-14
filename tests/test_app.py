@@ -137,3 +137,10 @@ def test_old_database_is_upgraded(tmp_path):
     con = sqlite3.connect(path)
     assert con.execute("SELECT COUNT(*) FROM books").fetchone()[0] == 44
     assert con.execute("SELECT read_url FROM books WHERE id=1").fetchone()[0].startswith("https://")
+
+
+def test_shelf_links_every_book_with_cover(app):
+    page = app.test_client().get("/").get_data(as_text=True)
+    shelf = re.search(r'<nav class="shelf".*?</nav>', page, re.S).group(0)
+    assert len(re.findall(r'class="shelf-book" href="/kitob/\d+"', shelf)) == 44
+    assert shelf.count("<img ") == 14

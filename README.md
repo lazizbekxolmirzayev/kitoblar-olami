@@ -11,7 +11,8 @@ O‘zbek tilidagi kitobxonlar sayti (Flask + SQLite).
 - Tungi rejim
 - 44 ta kitob; huquqi ochiq asarlarga to‘liq matn havolasi (ko‘pi inglizcha, Project Gutenberg)
 - Admin PDF yuklay oladi (faqat tarqatish huquqi bor fayllar); o‘qish uchun hisob shart emas
-- Kitob muqovalari: xorijiy nashrlar Open Library’dan, o‘zbek nashrlari `static/muqovalar/` papkasida; yangilari admin paneldan yuklanadi
+- Kitob muqovalari: dastlabki 14 kitobning asl muqovalari `static/muqovalar/` papkasida; yangilari admin paneldan yuklanadi
+- Bosh sahifadagi javon: barcha kitoblar bilan, bosilsa kitob sahifasi ochiladi
 
 ## Ishga tushirish
 ```bash

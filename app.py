@@ -151,11 +151,13 @@ def create_app(db_path=None):
             con.executemany(insert, seed["books"])
             con.executemany("INSERT INTO news(date,category,title,lead,body) VALUES"
                             "(:date,:category,:title,:lead,:body)", seed["news"])
-    # Avval yaratilgan bazada muqovasi yo'q kitoblarga seed.json dagi muqovani qo'yish
+    # Avval yaratilgan bazada muqovasi yo'q yoki Open Library'ga bog'langan kitoblarga
+    # seed.json dagi (sayt ichidagi) muqovani qo'yish
     with con:
         for b in json.loads((BASE / "seed.json").read_text(encoding="utf-8"))["books"]:
             if b["cover"]:
-                con.execute("UPDATE books SET cover=? WHERE title=? AND cover=''", (b["cover"], b["title"]))
+                con.execute("UPDATE books SET cover=? WHERE title=? AND (cover='' OR cover LIKE "
+                            "'https://covers.openlibrary.org/%')", (b["cover"], b["title"]))
     con.close()
 
     @app.before_request
@@ -206,7 +208,7 @@ def create_app(db_path=None):
     @app.get("/")
     def home():
         return render_template("home.html",
-                               spines=query("SELECT title FROM books WHERE length(title)<=26 ORDER BY id LIMIT 16"),
+                               shelf=query("SELECT id, title, author, cover FROM books ORDER BY id"),
                                books=query(BOOKS + "GROUP BY b.id ORDER BY rating DESC, b.id LIMIT 3"),
                                news=query("SELECT * FROM news ORDER BY date DESC, id DESC LIMIT 2"))
 
