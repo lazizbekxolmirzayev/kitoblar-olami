@@ -9,6 +9,8 @@ O‘zbek tilidagi kitobxonlar sayti (Flask + SQLite).
 - Yangiliklar va aloqa shakli (xabarlar bazaga saqlanadi)
 - Admin panel: kitob va yangilik qo‘shish, tahrirlash, o‘chirish, xabarlarni o‘qish
 - Tungi rejim
+- 44 ta kitob; huquqi ochiq asarlarga to‘liq matn havolasi (ko‘pi inglizcha, Project Gutenberg)
+- Admin PDF yuklay oladi (faqat tarqatish huquqi bor fayllar); o‘qish uchun hisob shart emas
 - Kitob muqovalari: xorijiy nashrlar Open Library’dan, qolganlari admin paneldan yuklanadi
 
 ## Ishga tushirish

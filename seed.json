@@ -6,7 +6,8 @@
    "title": "O‘tkan kunlar",
    "author": "Abdulla Qodiriy",
    "summary": "Otabek va Kumush taqdiri orqali XIX asr Turkiston hayoti tasvirlangan ilk o‘zbek romani.",
-   "cover": ""
+   "cover": "",
+   "read_url": "https://wikisource.org/wiki/O%27tkan_kunlar"
   },
   {
    "section": "badiiy",
@@ -14,7 +15,8 @@
    "title": "Kecha va kunduz",
    "author": "Cho‘lpon",
    "summary": "Zebi hayoti misolida mustamlaka davridagi jamiyat va ayol qismati.",
-   "cover": ""
+   "cover": "",
+   "read_url": ""
   },
   {
    "section": "badiiy",
@@ -22,7 +24,8 @@
    "title": "Jinoyat va jazo",
    "author": "Fyodor Dostoyevskiy",
    "summary": "Talaba Raskolnikovning jinoyati va vijdon azobi haqida teran psixologik asar.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780143058144-L.jpg?default=false"
+   "cover": "https://covers.openlibrary.org/b/isbn/9780143058144-L.jpg?default=false",
+   "read_url": "https://www.gutenberg.org/ebooks/2554"
   },
   {
    "section": "badiiy",
@@ -30,7 +33,8 @@
    "title": "Shum bola",
    "author": "G‘afur G‘ulom",
    "summary": "Uydan chiqib ketgan sho‘x bolaning kulgili va achchiq sarguzashtlari.",
-   "cover": ""
+   "cover": "",
+   "read_url": ""
   },
   {
    "section": "badiiy",
@@ -38,7 +42,8 @@
    "title": "Chol va dengiz",
    "author": "Ernest Xeminguey",
    "summary": "Keksa baliqchining ulkan baliq bilan kurashi — matonat haqida hikoya.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780684801223-L.jpg?default=false"
+   "cover": "https://covers.openlibrary.org/b/isbn/9780684801223-L.jpg?default=false",
+   "read_url": ""
   },
   {
    "section": "badiiy",
@@ -46,7 +51,8 @@
    "title": "Kichkina shahzoda",
    "author": "Antuan de Sent-Ekzyuperi",
    "summary": "Do‘stlik va mehr haqida kattalarga ham, bolalarga ham atalgan falsafiy ertak.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg?default=false"
+   "cover": "https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg?default=false",
+   "read_url": ""
   },
   {
    "section": "badiiy",
@@ -54,7 +60,8 @@
    "title": "O‘g‘ri",
    "author": "Abdulla Qahhor",
    "summary": "Ho‘kizini yo‘qotgan dehqon va amaldorlarning loqaydligi haqida o‘tkir hikoya.",
-   "cover": ""
+   "cover": "",
+   "read_url": ""
   },
   {
    "section": "badiiy",
@@ -62,7 +69,8 @@
    "title": "Xamsa",
    "author": "Alisher Navoiy",
    "summary": "Besh dostondan iborat, o‘zbek mumtoz adabiyotining cho‘qqisi.",
-   "cover": ""
+   "cover": "",
+   "read_url": ""
   },
   {
    "section": "ilmiy",
@@ -70,7 +78,8 @@
    "title": "Boburnoma",
    "author": "Zahiriddin Muhammad Bobur",
    "summary": "Muallif ko‘rgan yurtlar, voqealar va odamlar haqidagi nodir tarixiy-memuar asar.",
-   "cover": ""
+   "cover": "",
+   "read_url": ""
   },
   {
    "section": "ilmiy",
@@ -78,7 +87,8 @@
    "title": "Fozil odamlar shahri",
    "author": "Abu Nasr Forobiy",
    "summary": "Adolatli jamiyat va komil rahbar haqidagi falsafiy qarashlar.",
-   "cover": ""
+   "cover": "",
+   "read_url": ""
   },
   {
    "section": "ilmiy",
@@ -86,7 +96,8 @@
    "title": "Tez va sekin fikrlash",
    "author": "Daniel Kaneman",
    "summary": "Tezkor sezgi va sekin mulohaza qarorlarimizga qanday ta’sir qilishi haqida.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg?default=false"
+   "cover": "https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg?default=false",
+   "read_url": ""
   },
   {
    "section": "ilmiy",
@@ -94,7 +105,8 @@
    "title": "Kod",
    "author": "Charlz Petzold",
    "summary": "Kompyuter oddiy signallardan qanday qurilishini bosqichma-bosqich tushuntiradi.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780735611313-L.jpg?default=false"
+   "cover": "https://covers.openlibrary.org/b/isbn/9780735611313-L.jpg?default=false",
+   "read_url": ""
   },
   {
    "section": "ilmiy",
@@ -102,7 +114,8 @@
    "title": "Vaqtning qisqacha tarixi",
    "author": "Stiven Xoking",
    "summary": "Koinot, qora tuynuklar va vaqt haqida ommabop bayon.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780553380163-L.jpg?default=false"
+   "cover": "https://covers.openlibrary.org/b/isbn/9780553380163-L.jpg?default=false",
+   "read_url": ""
   },
   {
    "section": "ilmiy",
@@ -110,7 +123,278 @@
    "title": "Masalani qanday yechish kerak",
    "author": "Dyord Poya",
    "summary": "Masalani tushunish, reja tuzish va tekshirishni o‘rgatuvchi qo‘llanma.",
-   "cover": "https://covers.openlibrary.org/b/isbn/9780691164076-L.jpg?default=false"
+   "cover": "https://covers.openlibrary.org/b/isbn/9780691164076-L.jpg?default=false",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Mehrobdan chayon",
+   "author": "Abdulla Qodiriy",
+   "summary": "Anvar va Ra’no muhabbati fonida xon saroyidagi fitnalar.",
+   "cover": "",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Yulduzli tunlar",
+   "author": "Pirimqul Qodirov",
+   "summary": "Boburning hayoti va ichki kechinmalari haqida tarixiy roman.",
+   "cover": "",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Navoiy",
+   "author": "Oybek",
+   "summary": "Alisher Navoiy siymosi va davrini tasvirlovchi tarixiy roman.",
+   "cover": "",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Ulug‘bek xazinasi",
+   "author": "Odil Yoqubov",
+   "summary": "Ulug‘bek hayotining so‘nggi davri va ilmiy merosi taqdiri.",
+   "cover": "",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Sarob",
+   "author": "Abdulla Qahhor",
+   "summary": "Yosh ziyolining adashishlari haqida ijtimoiy-psixologik roman.",
+   "cover": "",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Qissa",
+   "title": "Dunyoning ishlari",
+   "author": "O‘tkir Hoshimov",
+   "summary": "Ona mehri haqida samimiy hikoyalardan tuzilgan qissa.",
+   "cover": "",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Urush va tinchlik",
+   "author": "Lev Tolstoy",
+   "summary": "Napoleon urushlari davrida bir necha oilaning taqdiri.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/2600"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Anna Karenina",
+   "author": "Lev Tolstoy",
+   "summary": "Muhabbat, oila va jamiyat talablari o‘rtasidagi fojia.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/1399"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Aka-uka Karamazovlar",
+   "author": "Fyodor Dostoyevskiy",
+   "summary": "Imon, vijdon va javobgarlik haqida falsafiy roman.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/28054"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "G‘urur va andisha",
+   "author": "Jeyn Ostin",
+   "summary": "Elizabet va janob Darsi munosabatlari orqali noto‘g‘ri hukmlar tanqidi.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/1342"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Jeyn Eyr",
+   "author": "Sharlotta Bronte",
+   "summary": "Yetim qizning mustaqillik va qadr-qimmat uchun yo‘li.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/1260"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Katta umidlar",
+   "author": "Charlz Dikkens",
+   "summary": "Pip ismli bolaning ulg‘ayishi va orzulari sinovi.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/1400"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Don Kixot",
+   "author": "Migel de Servantes",
+   "summary": "Ritsarlik kitoblariga mukkasidan ketgan zodagonning sarguzashtlari.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/996"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Graf Monte-Kristo",
+   "author": "Aleksandr Dyuma",
+   "summary": "Nohaq qamalgan Edmon Dantesning qaytishi va qasosi.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/1184"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Xo‘rlanganlar",
+   "author": "Viktor Gyugo",
+   "summary": "Jan Valjan taqdiri orqali adolat va rahm-shafqat mavzusi.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/135"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Dorian Greyning portreti",
+   "author": "Oskar Uayld",
+   "summary": "Go‘zallik, yoshlik va vijdon haqida hikoya.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/174"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Xazinalar oroli",
+   "author": "Robert Stivenson",
+   "summary": "Yosh Jim Xokinsning dengiz sarguzashtlari.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/120"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Tom Soyerning boshidan kechirganlari",
+   "author": "Mark Tven",
+   "summary": "Sho‘x bolaning do‘stlik va jasoratga to‘la kunlari.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/74"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Robinzon Kruzo",
+   "author": "Daniel Defo",
+   "summary": "Kimsasiz orolda omon qolgan inson haqida.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/521"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "80 kunda dunyo bo‘ylab",
+   "author": "Jyul Vern",
+   "summary": "Fileas Foggning vaqt bilan poygasi.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/103"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Hikoya",
+   "title": "Sherlok Xolms sarguzashtlari",
+   "author": "Artur Konan Doyl",
+   "summary": "Mashhur izquvarning jumboqli ishlari to‘plami.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/1661"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Qissa",
+   "title": "Alisa mo‘jizalar mamlakatida",
+   "author": "Lyuis Kerroll",
+   "summary": "Quyon inidan boshlanadigan g‘aroyib sayohat.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/11"
+  },
+  {
+   "section": "badiiy",
+   "genre": "She’riyat",
+   "title": "Odisseya",
+   "author": "Homer",
+   "summary": "Odisseyning urushdan uyga uzoq qaytishi haqida doston.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/1727"
+  },
+  {
+   "section": "badiiy",
+   "genre": "She’riyat",
+   "title": "Ilohiy komediya",
+   "author": "Dante Aligyeri",
+   "summary": "Do‘zax, a’rof va jannat bo‘ylab ramziy safar.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/8800"
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Falsafa",
+   "title": "Davlat",
+   "author": "Aflotun",
+   "summary": "Adolat va ideal davlat haqida suhbatlar.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/1497"
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Falsafa",
+   "title": "O‘zimga eslatmalar",
+   "author": "Mark Avreliy",
+   "summary": "Sabr, burch va o‘zini tutish haqida qaydlar.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/2680"
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Tarix",
+   "title": "Hukmdor",
+   "author": "Nikkolo Makiavelli",
+   "summary": "Hokimiyatni qo‘lga kiritish va saqlash haqida risola.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/1232"
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Tarix",
+   "title": "Urush san’ati",
+   "author": "Sun-szi",
+   "summary": "Strategiya va sabr haqida qadimiy xitoy asari.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/132"
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Tabiiy fanlar",
+   "title": "Turlarning kelib chiqishi",
+   "author": "Charlz Darvin",
+   "summary": "Tabiiy tanlanish nazariyasi bayon qilingan asar.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/1228"
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Texnologiya",
+   "title": "Ixtirochining tarjimai holi",
+   "author": "Benjamin Franklin",
+   "summary": "Mehnat, o‘z ustida ishlash va ixtirolar haqida xotiralar.",
+   "cover": "",
+   "read_url": "https://www.gutenberg.org/ebooks/20203"
   }
  ],
  "news": [

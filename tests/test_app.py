@@ -80,9 +80,9 @@ def test_admin_adds_edits_deletes_book(app):
     book = dict(section="ilmiy", genre="Tarix", title="Sinov kitobi", author="Muallif", summary="Matn")
     assert "Sinov kitobi" in post(client, "/admin/books/yangi", **book).get_data(as_text=True)
     book["title"] = "Yangi nom"
-    assert "Yangi nom" in post(client, "/admin/books/15", **book).get_data(as_text=True)
-    post(client, "/admin/books/15/ochirish")
-    assert client.get("/kitob/15").status_code == 404
+    assert "Yangi nom" in post(client, "/admin/books/45", **book).get_data(as_text=True)
+    post(client, "/admin/books/45/ochirish")
+    assert client.get("/kitob/45").status_code == 404
 
 
 def test_cover_upload(app):
@@ -108,3 +108,32 @@ def test_login_returns_to_book_and_draft_is_kept(app):
     assert post(client, "/kitob/2/javon", status="want").request.url.endswith("/kirish?keyin=2")
     done = post(client, "/kirish?keyin=2", "/kirish", email="a@example.com", password="parol12345")
     assert done.request.path == "/kitob/2"
+
+
+def test_guest_reads_without_account_and_admin_uploads_pdf(app):
+    from io import BytesIO
+    guest, admin = app.test_client(), app.test_client()
+    assert "O‘qish uchun hisob shart emas" in guest.get("/kitob/1").get_data(as_text=True)
+    make_admin(app, admin)
+    book = dict(section="badiiy", genre="Hikoya", title="O‘g‘ri", author="Abdulla Qahhor", summary="Matn")
+    bad = post(admin, "/admin/books/7", pdf_file=(BytesIO(b"%PDF-1.4 x"), "a.pdf"), **book)
+    assert "huquqingiz" in bad.get_data(as_text=True)
+    post(admin, "/admin/books/7", pdf_file=(BytesIO(b"%PDF-1.4 x"), "a.pdf"), rights="1", **book)
+    link = re.search(r'href="(/pdf/[^"]+)"', guest.get("/kitob/7").get_data(as_text=True)).group(1)
+    assert guest.get(link).data.startswith(b"%PDF-")
+
+
+def test_old_database_is_upgraded(tmp_path):
+    import sqlite3
+    path = tmp_path / "old.db"
+    con = sqlite3.connect(path)
+    con.execute("CREATE TABLE books(id INTEGER PRIMARY KEY, section TEXT, genre TEXT, title TEXT, author TEXT,"
+                " summary TEXT, cover TEXT NOT NULL DEFAULT '')")
+    con.execute("INSERT INTO books(section,genre,title,author,summary) VALUES('badiiy','Roman','O‘tkan kunlar','Q','s')")
+    con.commit()
+    con.close()
+    create_app(path)
+    create_app(path)
+    con = sqlite3.connect(path)
+    assert con.execute("SELECT COUNT(*) FROM books").fetchone()[0] == 44
+    assert con.execute("SELECT read_url FROM books WHERE id=1").fetchone()[0].startswith("https://")

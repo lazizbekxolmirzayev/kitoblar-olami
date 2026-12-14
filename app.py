@@ -25,7 +25,8 @@ CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT NOT NULL,
   email TEXT NOT NULL UNIQUE, password TEXT NOT NULL, is_admin INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS books(id INTEGER PRIMARY KEY, section TEXT NOT NULL, genre TEXT NOT NULL,
   title TEXT NOT NULL, author TEXT NOT NULL, summary TEXT NOT NULL,
-  cover TEXT NOT NULL DEFAULT '');
+  cover TEXT NOT NULL DEFAULT '',
+  read_url TEXT NOT NULL DEFAULT '', pdf TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS news(id INTEGER PRIMARY KEY, date TEXT NOT NULL, category TEXT NOT NULL,
   title TEXT NOT NULL, lead TEXT NOT NULL, body TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS reviews(id INTEGER PRIMARY KEY,
@@ -77,7 +78,7 @@ def create_app(db_path=None):
         SECRET_KEY=secret_key(db_path.parent),
         SESSION_COOKIE_SAMESITE="Lax",
         SESSION_COOKIE_SECURE=os.environ.get("COOKIE_SECURE") == "1",
-        MAX_CONTENT_LENGTH=3 * 1024 * 1024,
+        MAX_CONTENT_LENGTH=40 * 1024 * 1024,
     )
 
     covers = db_path.parent / "covers"
@@ -86,6 +87,13 @@ def create_app(db_path=None):
     @app.get("/muqova/<name>")
     def cover_file(name):
         return send_from_directory(covers, name)
+
+    pdfs = db_path.parent / "pdfs"
+    pdfs.mkdir(exist_ok=True)
+
+    @app.get("/pdf/<name>")
+    def pdf_file(name):
+        return send_from_directory(pdfs, name, mimetype="application/pdf")
 
     @app.template_filter("cover_src")
     def cover_src(value):
@@ -124,11 +132,21 @@ def create_app(db_path=None):
 
     con = connect()
     con.executescript(SCHEMA)
-    if not con.execute("SELECT 1 FROM books").fetchone():
-        seed = json.loads((BASE / "seed.json").read_text(encoding="utf-8"))
+    seed = json.loads((BASE / "seed.json").read_text(encoding="utf-8"))
+    insert = ("INSERT INTO books(section,genre,title,author,summary,cover,read_url) VALUES"
+              "(:section,:genre,:title,:author,:summary,:cover,:read_url)")
+    # Eski bazani yangilash: ustunlar va yangi kitoblar bir marta qo'shiladi
+    if "pdf" not in [r["name"] for r in con.execute("PRAGMA table_info(books)")]:
         with con:
-            con.executemany("INSERT INTO books(section,genre,title,author,summary,cover) VALUES"
-                            "(:section,:genre,:title,:author,:summary,:cover)", seed["books"])
+            con.execute("ALTER TABLE books ADD COLUMN read_url TEXT NOT NULL DEFAULT ''")
+            con.execute("ALTER TABLE books ADD COLUMN pdf TEXT NOT NULL DEFAULT ''")
+            have = {r["title"] for r in con.execute("SELECT title FROM books")}
+            if have:
+                con.executemany(insert, [b for b in seed["books"] if b["title"] not in have])
+                con.executemany("UPDATE books SET read_url=:read_url WHERE title=:title", seed["books"])
+    if not con.execute("SELECT 1 FROM books").fetchone():
+        with con:
+            con.executemany(insert, seed["books"])
             con.executemany("INSERT INTO news(date,category,title,lead,body) VALUES"
                             "(:date,:category,:title,:lead,:body)", seed["news"])
     con.close()
@@ -385,6 +403,26 @@ def create_app(db_path=None):
                         item["cover"] = ""
                     if "cover" in item and item["cover"] != old:
                         remove_cover(old)
+                    url = request.form.get("read_url", "").strip()
+                    if url and not url.startswith("https://"):
+                        flash("O‘qish havolasi https:// bilan boshlanishi kerak.", "error")
+                        return render_template("edit.html", fields=fields, item=item, table=table)
+                    item["read_url"] = url
+                    book_file = request.files.get("pdf_file")
+                    old_pdf = query("SELECT pdf FROM books WHERE id=?", item_id) if item_id else []
+                    old_pdf = old_pdf[0][0] if old_pdf else ""
+                    if book_file and book_file.filename:
+                        head = book_file.stream.read(5)
+                        book_file.stream.seek(0)
+                        if head != b"%PDF-" or not request.form.get("rights"):
+                            flash("PDF fayl tanlang va uni tarqatish huquqingiz borligini tasdiqlang.", "error")
+                            return render_template("edit.html", fields=fields, item=item, table=table)
+                        item["pdf"] = f"{secrets.token_hex(12)}.pdf"
+                        book_file.save(pdfs / item["pdf"])
+                    elif request.form.get("pdf_remove"):
+                        item["pdf"] = ""
+                    if "pdf" in item and old_pdf and item["pdf"] != old_pdf:
+                        (pdfs / old_pdf).unlink(missing_ok=True)
                 names = list(item)
                 if item_id:
                     run(f"UPDATE {table} SET {','.join(n + '=?' for n in names)} WHERE id=?", *item.values(), item_id)
@@ -400,7 +438,10 @@ def create_app(db_path=None):
         if table not in ("books", "news", "messages"):
             abort(404)
         if table == "books":
-            remove_cover(one_or_404("SELECT cover FROM books WHERE id=?", item_id)[0])
+            row = one_or_404("SELECT cover, pdf FROM books WHERE id=?", item_id)
+            remove_cover(row["cover"])
+            if row["pdf"]:
+                (pdfs / row["pdf"]).unlink(missing_ok=True)
         run(f"DELETE FROM {table} WHERE id=?", item_id)
         flash("O‘chirildi.")
         return redirect(url_for("admin"))
@@ -412,7 +453,7 @@ def create_app(db_path=None):
     def error(e):
         text = {400: "So‘rov eskirgan. Sahifani yangilab, qayta urinib ko‘ring.",
                 403: "Bu sahifaga ruxsatingiz yo‘q.", 404: "Sahifa topilmadi.",
-                413: "Fayl juda katta. 3 MB dan kichik rasm yuklang."}[e.code]
+                413: "Fayl juda katta. 40 MB dan kichik fayl yuklang."}[e.code]
         if not hasattr(g, "user"):
             g.user = None
         return render_template("error.html", code=e.code, text=text), e.code

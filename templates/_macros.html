@@ -7,5 +7,6 @@
   <span class="by">{{ b.author }}</span>
   {% if b.votes is defined and b.votes %}<span class="stars">★ {{ b.rating }} ({{ b.votes }} ta baho)</span>{% endif %}
   <p>{{ b.summary }}</p>
+  {% if b.pdf or b.read_url %}<div class="actions"><a class="btn" href="{{ url_for('pdf_file', name=b.pdf) if b.pdf else b.read_url }}" target="_blank" rel="noopener">O‘qish</a></div>{% endif %}
 </article>
 {% endmacro %}

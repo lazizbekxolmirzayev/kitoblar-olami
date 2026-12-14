@@ -8,6 +8,9 @@
     <h1>{{ book.title }}</h1><p class="by">{{ book.author }}</p>
     <p class="stars">{% if book.votes %}★ {{ book.rating }} / 5 ({{ book.votes }} ta baho){% else %}Hali baholanmagan{% endif %}</p>
     <p>{{ book.summary }}</p>
+    <p class="actions">{% if book.pdf %}<a class="btn" href="{{ url_for('pdf_file', name=book.pdf) }}" target="_blank">PDF o‘qish</a><a class="btn alt" href="{{ url_for('pdf_file', name=book.pdf) }}" download="{{ book.title }}.pdf">Yuklab olish</a>{% endif %}
+    {% if book.read_url %}<a class="btn" href="{{ book.read_url }}" target="_blank" rel="noopener">To‘liq matnni o‘qish</a>{% endif %}</p>
+    <p class="note">{% if book.pdf or book.read_url %}O‘qish uchun hisob shart emas.{% else %}Bu kitobning bepul to‘liq matni saytda yo‘q.{% endif %}</p>
     {% if g.user %}<form method="post" action="{{ url_for('set_status', book_id=book.id) }}" class="filters">
       <input type="hidden" name="csrf" value="{{ csrf() }}">
       <label>Javonim<select name="status"><option value="">Javonda emas</option>{% for key,name in STATUSES.items() %}<option value="{{ key }}" {% if key==status %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>

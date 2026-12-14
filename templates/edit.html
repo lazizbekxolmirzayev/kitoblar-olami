@@ -11,6 +11,10 @@
   {% if table=='books' %}<label>Muqova rasmi (JPG, PNG, WEBP)<input type="file" name="cover_file" accept="image/jpeg,image/png,image/webp"></label>
   <label>yoki rasm havolasi (https://)<input type="url" name="cover_url"></label>
   {% if request.view_args.item_id %}<label><span><input type="checkbox" name="cover_remove" value="1" style="width:auto"> Hozirgi muqovani olib tashlash</span></label>{% endif %}{% endif %}
+  {% if table=='books' %}<label>To‘liq matn havolasi (https://, qonuniy manba)<input type="url" name="read_url" value="{{ item.read_url }}"></label>
+  <label>PDF fayl (40 MB gacha)<input type="file" name="pdf_file" accept="application/pdf"></label>
+  <label><span><input type="checkbox" name="rights" value="1" style="width:auto"> Bu PDF’ni tarqatish huquqim bor (yoki asar huquqi ochiq)</span></label>
+  {% if item.pdf %}<label><span><input type="checkbox" name="pdf_remove" value="1" style="width:auto"> Hozirgi PDF’ni olib tashlash</span></label>{% endif %}{% endif %}
   <div><button class="btn">Saqlash</button> <a href="{{ url_for('admin') }}">Bekor qilish</a></div>
 </form>
 {% endblock %}
