@@ -11,7 +11,7 @@ O‘zbek tilidagi kitobxonlar sayti (Flask + SQLite).
 - Tungi rejim
 - 44 ta kitob; huquqi ochiq asarlarga to‘liq matn havolasi (ko‘pi inglizcha, Project Gutenberg)
 - Admin PDF yuklay oladi (faqat tarqatish huquqi bor fayllar); o‘qish uchun hisob shart emas
-- Kitob muqovalari: xorijiy nashrlar Open Library’dan, qolganlari admin paneldan yuklanadi
+- Kitob muqovalari: xorijiy nashrlar Open Library’dan, o‘zbek nashrlari `static/muqovalar/` papkasida; yangilari admin paneldan yuklanadi
 
 ## Ishga tushirish
 ```bash
@@ -30,7 +30,13 @@ python -m pytest
 ```
 
 ## Internetga joylash
-GitHub Pages bu saytni ishlata olmaydi, chunki server kerak. Render, Railway yoki PythonAnywhere’dan foydalaning.
+### Vercel
+`vercel.json` barcha so‘rovlarni `api/index.py` orqali Flask ilovasiga yuboradi.
+- Muhit o‘zgaruvchisi: `SECRET_KEY` (uzun tasodifiy satr), `COOKIE_SECURE=1`
+- Vercel’da baza `/tmp` da turadi va vaqti-vaqti bilan tozalanadi: ro‘yxatdan o‘tganlar, sharhlar va yuklangan muqovalar yo‘qolishi mumkin. Doimiy saqlash uchun tashqi baza kerak.
+
+### Render, Railway, PythonAnywhere
+GitHub Pages bu saytni ishlata olmaydi, chunki server kerak.
 
 - Ishga tushirish buyrug‘i: `gunicorn "app:create_app()"`
 - Muhit o‘zgaruvchilari: `SECRET_KEY` (uzun tasodifiy satr), `COOKIE_SECURE=1`, `DATABASE` (doimiy diskdagi fayl yo‘li)
@@ -39,5 +45,4 @@ GitHub Pages bu saytni ishlata olmaydi, chunki server kerak. Render, Railway yok
 ## Hali qilinmagan
 - Parolni tiklash va pochtani tasdiqlash
 - Kirish urinishlarini cheklash
-- Ba’zi kitoblarda muqova yo‘q: admin paneldan yuklanadi
 - Haqiqiy manzil, telefon va ijtimoiy tarmoq havolalari (hozir namuna)
