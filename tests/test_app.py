@@ -97,3 +97,10 @@ def test_cover_upload(app):
     assert client.get(src).status_code == 200
     post(client, "/admin/books/1", cover_remove="1", **book)
     assert client.get(src).status_code == 404
+
+
+def test_shelf_links_every_book_with_cover(app):
+    page = app.test_client().get("/").get_data(as_text=True)
+    shelf = re.search(r'<nav class="shelf".*?</nav>', page, re.S).group(0)
+    assert len(re.findall(r'class="shelf-book" href="/kitob/\d+"', shelf)) == 14
+    assert shelf.count("<img ") == 14

@@ -5,7 +5,7 @@
   <h1>Kitoblar olami — bilim va ilhom manbai</h1>
   <p>Kitob toping, shaxsiy javoningizni yuriting va boshqa kitobxonlar bilan fikr almashing.</p>
   <a class="btn" href="{{ url_for('catalog_home') }}">Katalogni ko‘rish</a>{% if not g.user %}<a class="btn alt" href="{{ url_for('register') }}">Ro‘yxatdan o‘tish</a>{% endif %}
-  <div class="shelf" aria-hidden="true">{% for t in spines %}<span class="spine" style="background:{{ ['#7b2334','#3a4f86','#7a4e2d','#2f5247','#5a3560'][loop.index0 % 5] }};height:{{ 100 + (loop.index0*37) % 45 }}px">{{ t.title }}</span>{% endfor %}</div>
+  <nav class="shelf" aria-label="Kitob javoni">{% for b in shelf %}<a class="shelf-book" href="{{ url_for('book', book_id=b.id) }}" title="{{ b.title }} — {{ b.author }}" style="background:{{ ['#7b2334','#3a4f86','#7a4e2d','#2f5247','#5a3560'][b.id % 5] }}"><span>{{ b.title }}</span>{% if b.cover %}<img src="{{ b.cover|cover_src }}" alt="{{ b.title }}" loading="lazy" onerror="this.remove()">{% endif %}</a>{% endfor %}</nav>
 </div>
 <h2>Maqsad va vazifalarimiz</h2>
 <p>Maqsadimiz — kitobxonlar, talabalar va adabiyot ixlosmandlariga o‘ziga mos kitobni oson topishda yordam berish va mutolaa madaniyatini rivojlantirish.</p>

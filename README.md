@@ -9,7 +9,8 @@ O‘zbek tilidagi kitobxonlar sayti (Flask + SQLite).
 - Yangiliklar va aloqa shakli (xabarlar bazaga saqlanadi)
 - Admin panel: kitob va yangilik qo‘shish, tahrirlash, o‘chirish, xabarlarni o‘qish
 - Tungi rejim
-- Kitob muqovalari: xorijiy nashrlar Open Library’dan, o‘zbek nashrlari `static/muqovalar/` papkasida; yangilari admin paneldan yuklanadi
+- Kitob muqovalari: barcha kitoblarning asl muqovalari `static/muqovalar/` papkasida; yangilari admin paneldan yuklanadi
+- Bosh sahifadagi javon: barcha kitoblar muqovasi bilan, bosilsa kitob sahifasi ochiladi
 
 ## Ishga tushirish
 ```bash
