@@ -143,4 +143,4 @@ def test_shelf_links_every_book_with_cover(app):
     page = app.test_client().get("/").get_data(as_text=True)
     shelf = re.search(r'<nav class="shelf".*?</nav>', page, re.S).group(0)
     assert len(re.findall(r'class="shelf-book" href="/kitob/\d+"', shelf)) == 44
-    assert shelf.count("<img ") == 14
+    assert shelf.count("<img ") == 44

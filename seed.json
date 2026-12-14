@@ -132,7 +132,7 @@
    "title": "Mehrobdan chayon",
    "author": "Abdulla Qodiriy",
    "summary": "Anvar va Ra’no muhabbati fonida xon saroyidagi fitnalar.",
-   "cover": "",
+   "cover": "/static/muqovalar/15.jpg",
    "read_url": ""
   },
   {
@@ -141,7 +141,7 @@
    "title": "Yulduzli tunlar",
    "author": "Pirimqul Qodirov",
    "summary": "Boburning hayoti va ichki kechinmalari haqida tarixiy roman.",
-   "cover": "",
+   "cover": "/static/muqovalar/16.jpg",
    "read_url": ""
   },
   {
@@ -150,7 +150,7 @@
    "title": "Navoiy",
    "author": "Oybek",
    "summary": "Alisher Navoiy siymosi va davrini tasvirlovchi tarixiy roman.",
-   "cover": "",
+   "cover": "/static/muqovalar/17.jpg",
    "read_url": ""
   },
   {
@@ -159,7 +159,7 @@
    "title": "Ulug‘bek xazinasi",
    "author": "Odil Yoqubov",
    "summary": "Ulug‘bek hayotining so‘nggi davri va ilmiy merosi taqdiri.",
-   "cover": "",
+   "cover": "/static/muqovalar/18.jpg",
    "read_url": ""
   },
   {
@@ -168,7 +168,7 @@
    "title": "Sarob",
    "author": "Abdulla Qahhor",
    "summary": "Yosh ziyolining adashishlari haqida ijtimoiy-psixologik roman.",
-   "cover": "",
+   "cover": "/static/muqovalar/19.jpg",
    "read_url": ""
   },
   {
@@ -177,7 +177,7 @@
    "title": "Dunyoning ishlari",
    "author": "O‘tkir Hoshimov",
    "summary": "Ona mehri haqida samimiy hikoyalardan tuzilgan qissa.",
-   "cover": "",
+   "cover": "/static/muqovalar/20.jpg",
    "read_url": ""
   },
   {
@@ -186,7 +186,7 @@
    "title": "Urush va tinchlik",
    "author": "Lev Tolstoy",
    "summary": "Napoleon urushlari davrida bir necha oilaning taqdiri.",
-   "cover": "",
+   "cover": "/static/muqovalar/21.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/2600"
   },
   {
@@ -195,7 +195,7 @@
    "title": "Anna Karenina",
    "author": "Lev Tolstoy",
    "summary": "Muhabbat, oila va jamiyat talablari o‘rtasidagi fojia.",
-   "cover": "",
+   "cover": "/static/muqovalar/22.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/1399"
   },
   {
@@ -204,7 +204,7 @@
    "title": "Aka-uka Karamazovlar",
    "author": "Fyodor Dostoyevskiy",
    "summary": "Imon, vijdon va javobgarlik haqida falsafiy roman.",
-   "cover": "",
+   "cover": "/static/muqovalar/23.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/28054"
   },
   {
@@ -213,7 +213,7 @@
    "title": "G‘urur va andisha",
    "author": "Jeyn Ostin",
    "summary": "Elizabet va janob Darsi munosabatlari orqali noto‘g‘ri hukmlar tanqidi.",
-   "cover": "",
+   "cover": "/static/muqovalar/24.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/1342"
   },
   {
@@ -222,7 +222,7 @@
    "title": "Jeyn Eyr",
    "author": "Sharlotta Bronte",
    "summary": "Yetim qizning mustaqillik va qadr-qimmat uchun yo‘li.",
-   "cover": "",
+   "cover": "/static/muqovalar/25.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/1260"
   },
   {
@@ -231,7 +231,7 @@
    "title": "Katta umidlar",
    "author": "Charlz Dikkens",
    "summary": "Pip ismli bolaning ulg‘ayishi va orzulari sinovi.",
-   "cover": "",
+   "cover": "/static/muqovalar/26.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/1400"
   },
   {
@@ -240,7 +240,7 @@
    "title": "Don Kixot",
    "author": "Migel de Servantes",
    "summary": "Ritsarlik kitoblariga mukkasidan ketgan zodagonning sarguzashtlari.",
-   "cover": "",
+   "cover": "/static/muqovalar/27.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/996"
   },
   {
@@ -249,7 +249,7 @@
    "title": "Graf Monte-Kristo",
    "author": "Aleksandr Dyuma",
    "summary": "Nohaq qamalgan Edmon Dantesning qaytishi va qasosi.",
-   "cover": "",
+   "cover": "/static/muqovalar/28.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/1184"
   },
   {
@@ -258,7 +258,7 @@
    "title": "Xo‘rlanganlar",
    "author": "Viktor Gyugo",
    "summary": "Jan Valjan taqdiri orqali adolat va rahm-shafqat mavzusi.",
-   "cover": "",
+   "cover": "/static/muqovalar/29.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/135"
   },
   {
@@ -267,7 +267,7 @@
    "title": "Dorian Greyning portreti",
    "author": "Oskar Uayld",
    "summary": "Go‘zallik, yoshlik va vijdon haqida hikoya.",
-   "cover": "",
+   "cover": "/static/muqovalar/30.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/174"
   },
   {
@@ -276,7 +276,7 @@
    "title": "Xazinalar oroli",
    "author": "Robert Stivenson",
    "summary": "Yosh Jim Xokinsning dengiz sarguzashtlari.",
-   "cover": "",
+   "cover": "/static/muqovalar/31.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/120"
   },
   {
@@ -285,7 +285,7 @@
    "title": "Tom Soyerning boshidan kechirganlari",
    "author": "Mark Tven",
    "summary": "Sho‘x bolaning do‘stlik va jasoratga to‘la kunlari.",
-   "cover": "",
+   "cover": "/static/muqovalar/32.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/74"
   },
   {
@@ -294,7 +294,7 @@
    "title": "Robinzon Kruzo",
    "author": "Daniel Defo",
    "summary": "Kimsasiz orolda omon qolgan inson haqida.",
-   "cover": "",
+   "cover": "/static/muqovalar/33.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/521"
   },
   {
@@ -303,7 +303,7 @@
    "title": "80 kunda dunyo bo‘ylab",
    "author": "Jyul Vern",
    "summary": "Fileas Foggning vaqt bilan poygasi.",
-   "cover": "",
+   "cover": "/static/muqovalar/34.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/103"
   },
   {
@@ -312,7 +312,7 @@
    "title": "Sherlok Xolms sarguzashtlari",
    "author": "Artur Konan Doyl",
    "summary": "Mashhur izquvarning jumboqli ishlari to‘plami.",
-   "cover": "",
+   "cover": "/static/muqovalar/35.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/1661"
   },
   {
@@ -321,7 +321,7 @@
    "title": "Alisa mo‘jizalar mamlakatida",
    "author": "Lyuis Kerroll",
    "summary": "Quyon inidan boshlanadigan g‘aroyib sayohat.",
-   "cover": "",
+   "cover": "/static/muqovalar/36.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/11"
   },
   {
@@ -330,7 +330,7 @@
    "title": "Odisseya",
    "author": "Homer",
    "summary": "Odisseyning urushdan uyga uzoq qaytishi haqida doston.",
-   "cover": "",
+   "cover": "/static/muqovalar/37.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/1727"
   },
   {
@@ -339,7 +339,7 @@
    "title": "Ilohiy komediya",
    "author": "Dante Aligyeri",
    "summary": "Do‘zax, a’rof va jannat bo‘ylab ramziy safar.",
-   "cover": "",
+   "cover": "/static/muqovalar/38.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/8800"
   },
   {
@@ -348,7 +348,7 @@
    "title": "Davlat",
    "author": "Aflotun",
    "summary": "Adolat va ideal davlat haqida suhbatlar.",
-   "cover": "",
+   "cover": "/static/muqovalar/39.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/1497"
   },
   {
@@ -357,7 +357,7 @@
    "title": "O‘zimga eslatmalar",
    "author": "Mark Avreliy",
    "summary": "Sabr, burch va o‘zini tutish haqida qaydlar.",
-   "cover": "",
+   "cover": "/static/muqovalar/40.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/2680"
   },
   {
@@ -366,7 +366,7 @@
    "title": "Hukmdor",
    "author": "Nikkolo Makiavelli",
    "summary": "Hokimiyatni qo‘lga kiritish va saqlash haqida risola.",
-   "cover": "",
+   "cover": "/static/muqovalar/41.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/1232"
   },
   {
@@ -375,7 +375,7 @@
    "title": "Urush san’ati",
    "author": "Sun-szi",
    "summary": "Strategiya va sabr haqida qadimiy xitoy asari.",
-   "cover": "",
+   "cover": "/static/muqovalar/42.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/132"
   },
   {
@@ -384,7 +384,7 @@
    "title": "Turlarning kelib chiqishi",
    "author": "Charlz Darvin",
    "summary": "Tabiiy tanlanish nazariyasi bayon qilingan asar.",
-   "cover": "",
+   "cover": "/static/muqovalar/43.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/1228"
   },
   {
@@ -393,7 +393,7 @@
    "title": "Ixtirochining tarjimai holi",
    "author": "Benjamin Franklin",
    "summary": "Mehnat, o‘z ustida ishlash va ixtirolar haqida xotiralar.",
-   "cover": "",
+   "cover": "/static/muqovalar/44.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/20203"
   }
  ],
