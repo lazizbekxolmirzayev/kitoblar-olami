@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block content %}
+<h1>Aloqa</h1>
+<p>Taklif, savol yoki kitob tavsiyangizni yozib qoldiring.</p>
+<form class="form" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>Ismingiz<input name="name" required maxlength="100" value="{{ request.form.name }}"></label>
+  <label>Elektron pochta<input name="email" type="email" required maxlength="200" value="{{ request.form.email }}"></label>
+  <label>Xabar matni<textarea name="text" rows="5" required maxlength="3000">{{ request.form.text }}</textarea></label>
+  <div><button class="btn">Xabarni yuborish</button></div>
+</form>
+<div class="grid">
+  <div class="card"><h3>Manzil (namuna)</h3><p>Toshkent shahri, Kitobxonlar ko‘chasi, 1-uy</p></div>
+  <div class="card"><h3>Ish vaqti</h3><p>Dushanba–shanba: 09:00–19:00<br>Yakshanba: dam olish</p></div>
+</div>
+<h2>Joylashuv</h2><div class="map" role="img" aria-label="Xarita uchun maket joyi"><span class="pin">📍 Kitoblar olami (xarita maketi)</span></div>
+{% endblock %}

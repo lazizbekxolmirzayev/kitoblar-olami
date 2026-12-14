@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block content %}
+<div class="hero">
+  <h1>Kitoblar olami — bilim va ilhom manbai</h1>
+  <p>Kitob toping, shaxsiy javoningizni yuriting va boshqa kitobxonlar bilan fikr almashing.</p>
+  <a class="btn" href="{{ url_for('catalog_home') }}">Katalogni ko‘rish</a>{% if not g.user %}<a class="btn alt" href="{{ url_for('register') }}">Ro‘yxatdan o‘tish</a>{% endif %}
+  <div class="shelf"></div>
+</div>
+<h2>Maqsad va vazifalarimiz</h2>
+<p>Maqsadimiz — kitobxonlar, talabalar va adabiyot ixlosmandlariga o‘ziga mos kitobni oson topishda yordam berish va mutolaa madaniyatini rivojlantirish.</p>
+<h2>Tavsiya etiladigan kitoblar</h2>
+<div class="grid">{% for b in books %}{{ card(b) }}{% endfor %}</div>
+<h2>So‘nggi yangiliklar</h2>
+{% for n in news %}<div class="post"><span class="by">{{ n.date|sana }}</span><h3><a href="{{ url_for('news_item', news_id=n.id) }}">{{ n.title }}</a></h3><p>{{ n.lead }}</p></div>{% endfor %}
+{% endblock %}

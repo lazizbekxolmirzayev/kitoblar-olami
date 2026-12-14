@@ -1,0 +1,146 @@
+{
+ "books": [
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "O‘tkan kunlar",
+   "author": "Abdulla Qodiriy",
+   "summary": "Otabek va Kumush taqdiri orqali XIX asr Turkiston hayoti tasvirlangan ilk o‘zbek romani.",
+   "cover": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Kecha va kunduz",
+   "author": "Cho‘lpon",
+   "summary": "Zebi hayoti misolida mustamlaka davridagi jamiyat va ayol qismati.",
+   "cover": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Jinoyat va jazo",
+   "author": "Fyodor Dostoyevskiy",
+   "summary": "Talaba Raskolnikovning jinoyati va vijdon azobi haqida teran psixologik asar.",
+   "cover": "https://covers.openlibrary.org/b/isbn/9780143058144-L.jpg?default=false"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Qissa",
+   "title": "Shum bola",
+   "author": "G‘afur G‘ulom",
+   "summary": "Uydan chiqib ketgan sho‘x bolaning kulgili va achchiq sarguzashtlari.",
+   "cover": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Qissa",
+   "title": "Chol va dengiz",
+   "author": "Ernest Xeminguey",
+   "summary": "Keksa baliqchining ulkan baliq bilan kurashi — matonat haqida hikoya.",
+   "cover": "https://covers.openlibrary.org/b/isbn/9780684801223-L.jpg?default=false"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Qissa",
+   "title": "Kichkina shahzoda",
+   "author": "Antuan de Sent-Ekzyuperi",
+   "summary": "Do‘stlik va mehr haqida kattalarga ham, bolalarga ham atalgan falsafiy ertak.",
+   "cover": "https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg?default=false"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Hikoya",
+   "title": "O‘g‘ri",
+   "author": "Abdulla Qahhor",
+   "summary": "Ho‘kizini yo‘qotgan dehqon va amaldorlarning loqaydligi haqida o‘tkir hikoya.",
+   "cover": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "She’riyat",
+   "title": "Xamsa",
+   "author": "Alisher Navoiy",
+   "summary": "Besh dostondan iborat, o‘zbek mumtoz adabiyotining cho‘qqisi.",
+   "cover": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Tarix",
+   "title": "Boburnoma",
+   "author": "Zahiriddin Muhammad Bobur",
+   "summary": "Muallif ko‘rgan yurtlar, voqealar va odamlar haqidagi nodir tarixiy-memuar asar.",
+   "cover": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Falsafa",
+   "title": "Fozil odamlar shahri",
+   "author": "Abu Nasr Forobiy",
+   "summary": "Adolatli jamiyat va komil rahbar haqidagi falsafiy qarashlar.",
+   "cover": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Psixologiya",
+   "title": "Tez va sekin fikrlash",
+   "author": "Daniel Kaneman",
+   "summary": "Tezkor sezgi va sekin mulohaza qarorlarimizga qanday ta’sir qilishi haqida.",
+   "cover": "https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg?default=false"
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Texnologiya",
+   "title": "Kod",
+   "author": "Charlz Petzold",
+   "summary": "Kompyuter oddiy signallardan qanday qurilishini bosqichma-bosqich tushuntiradi.",
+   "cover": "https://covers.openlibrary.org/b/isbn/9780735611313-L.jpg?default=false"
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Tabiiy fanlar",
+   "title": "Vaqtning qisqacha tarixi",
+   "author": "Stiven Xoking",
+   "summary": "Koinot, qora tuynuklar va vaqt haqida ommabop bayon.",
+   "cover": "https://covers.openlibrary.org/b/isbn/9780553380163-L.jpg?default=false"
+  },
+  {
+   "section": "ilmiy",
+   "genre": "O‘quv-uslubiy",
+   "title": "Masalani qanday yechish kerak",
+   "author": "Dyord Poya",
+   "summary": "Masalani tushunish, reja tuzish va tekshirishni o‘rgatuvchi qo‘llanma.",
+   "cover": "https://covers.openlibrary.org/b/isbn/9780691164076-L.jpg?default=false"
+  }
+ ],
+ "news": [
+  {
+   "date": "2026-12-12",
+   "category": "Adabiy yangiliklar",
+   "title": "Qishki mutolaa oyligi boshlandi",
+   "lead": "Sovuq kunlarda har hafta bitta asarni birga o‘qiymiz.",
+   "body": "Oylik davomida ishtirokchilar haftasiga bitta qissa yoki hikoyalar to‘plamini o‘qib, fikr almashadi. Qo‘shilish uchun Aloqa bo‘limi orqali yozing."
+  },
+  {
+   "date": "2026-12-05",
+   "category": "Kitob taqdimoti",
+   "title": "Yosh mualliflar kechasi",
+   "lead": "Yangi qalam sohiblari o‘z hikoyalarini tanishtiradi.",
+   "body": "Kechada har bir muallif qisqa parcha o‘qiydi, so‘ng kitobxonlar savol beradi. Ishtirok bepul."
+  },
+  {
+   "date": "2026-11-28",
+   "category": "Mutolaa madaniyati",
+   "title": "Kuniga 20 daqiqa: odatni qanday shakllantirish mumkin",
+   "lead": "Katta maqsaddan ko‘ra kichik, ammo har kungi qadam foydali.",
+   "body": "O‘qish uchun aniq vaqt belgilang, telefonni boshqa xonaga qo‘ying va kitobni ko‘z oldida saqlang. Zerikarli kitobni yarmida qoldirishdan tortinmang."
+  },
+  {
+   "date": "2026-11-20",
+   "category": "Foydali maqola",
+   "title": "Talabalar uchun samarali o‘qish usuli",
+   "lead": "Ilmiy kitobni boshidan oxirigacha o‘qish shart emas.",
+   "body": "Avval mundarija va xulosani ko‘ring, savollar tuzing, kerakli boblarni o‘qing va asosiy fikrni o‘z so‘zingiz bilan yozib chiqing."
+  }
+ ]
+}

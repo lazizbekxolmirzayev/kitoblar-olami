@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block content %}
+<div class="detail">
+  <div class="cover" style="background:{{ ['#7b2334','#1f2d52','#7a4e2d','#2f5247','#5a3560'][book.id % 5] }}">{{ book.title }}{% if book.cover %}<img src="{{ book.cover|cover_src }}" alt="{{ book.title }} muqovasi" loading="lazy" onerror="this.remove()">{% endif %}</div>
+  <div>
+    <span class="tag">{{ SECTIONS[book.section] }} · {{ book.genre }}</span>
+    <h1>{{ book.title }}</h1><p class="by">{{ book.author }}</p>
+    <p class="stars">{% if book.votes %}★ {{ book.rating }} / 5 ({{ book.votes }} ta baho){% else %}Hali baholanmagan{% endif %}</p>
+    <p>{{ book.summary }}</p>
+    {% if g.user %}<form method="post" action="{{ url_for('set_status', book_id=book.id) }}" class="filters">
+      <input type="hidden" name="csrf" value="{{ csrf() }}">
+      <label>Javonim<select name="status"><option value="">Javonda emas</option>{% for key,name in STATUSES.items() %}<option value="{{ key }}" {% if key==status %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+      <button class="btn">Saqlash</button></form>
+    {% else %}<p><a href="{{ url_for('login') }}">Javonga qo‘shish va sharh yozish uchun kiring.</a></p>{% endif %}
+  </div>
+</div>
+<h2>Kitobxonlar sharhlari</h2>
+{% if g.user %}<form class="form" method="post" action="{{ url_for('review', book_id=book.id) }}">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>Baho<select name="rating" required><option value="">Tanlang</option>{% for n in [5,4,3,2,1] %}<option value="{{ n }}" {% if mine and mine.rating==n %}selected{% endif %}>{{ '★'*n }}</option>{% endfor %}</select></label>
+  <label>Sharhingiz<textarea name="text" rows="4" required minlength="3" maxlength="2000">{{ mine.text if mine }}</textarea></label>
+  <div><button class="btn">{{ 'Sharhni yangilash' if mine else 'Sharh qoldirish' }}</button></div>
+</form>{% endif %}
+{% for r in reviews %}<div class="post"><strong>{{ r.name }}</strong> <span class="stars">{{ '★'*r.rating }}</span> <span class="by">· {{ r.created|sana }}</span><p>{{ r.text }}</p>
+  {% if g.user and (g.user.is_admin or g.user.id==r.user_id) %}<form method="post" action="{{ url_for('delete_review', review_id=r.id) }}" data-confirm="Sharh o‘chirilsinmi?"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn alt">O‘chirish</button></form>{% endif %}
+</div>{% else %}<p>Birinchi sharhni siz qoldiring.</p>{% endfor %}
+{% endblock %}

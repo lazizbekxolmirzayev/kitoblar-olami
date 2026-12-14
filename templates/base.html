@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Kitoblar olami{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,700;1,7..72,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="logo" href="{{ url_for('home') }}">Kitoblar <span>olami</span></a>
+    <form class="search" role="search" action="{{ url_for('catalog') }}"><input name="q" type="search" placeholder="Kitob, muallif yoki yangilik…" aria-label="Qidiruv"><button class="btn">Qidirish</button></form>
+    <div class="user">
+      {% if g.user %}<span>{{ g.user.name }}</span>
+        <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn alt">Chiqish</button></form>
+      {% else %}<a href="{{ url_for('login') }}">Kirish</a><a href="{{ url_for('register') }}">Ro‘yxatdan o‘tish</a>{% endif %}
+      <button type="button" class="btn alt" id="theme">Tungi rejim</button>
+    </div>
+  </div>
+  <nav class="wrap main" aria-label="Asosiy menyu">
+    <a href="{{ url_for('home') }}" {% if request.endpoint=='home' %}class="on"{% endif %}>Asosiy</a>
+    <div class="drop"><a href="{{ url_for('catalog_home') }}">Kitoblar ▾</a><div class="sub">{% for key,name in SECTIONS.items() %}<a href="{{ url_for('catalog', section=key) }}">{{ name }}</a>{% endfor %}</div></div>
+    <a href="{{ url_for('news_list') }}">Yangiliklar</a>
+    <a href="{{ url_for('contact') }}">Aloqa</a>
+    {% if g.user %}<a href="{{ url_for('my_shelf') }}">Javonim</a>{% endif %}
+    {% if g.user and g.user.is_admin %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+  </nav>
+</header>
+<div class="wrap layout">
+<main>
+  {% for kind, message in get_flashed_messages(with_categories=true) %}<p class="flash {{ kind }}" role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<aside aria-label="Yon panel">
+  <div class="card"><h3>Qidiruv</h3><form class="search" role="search" action="{{ url_for('catalog') }}"><input name="q" type="search" aria-label="Saytdan qidirish" placeholder="Qidirish…"><button class="btn" aria-label="Qidirish">→</button></form></div>
+  <div class="card"><h3>{{ month_name }} {{ today.year }}</h3><table><tr>{% for d in ['Du','Se','Ch','Pa','Ju','Sh','Ya'] %}<th>{{ d }}</th>{% endfor %}</tr>
+    {% for week in weeks %}<tr>{% for day in week %}<td {% if day==today.day %}class="today"{% endif %}>{{ day or '' }}</td>{% endfor %}</tr>{% endfor %}</table></div>
+  <div class="card"><h3>Oxirgi xabarlar</h3><ul>{% for n in recent %}<li><a href="{{ url_for('news_item', news_id=n.id) }}">{{ n.title }}</a><br><span class="by">{{ n.date|sana }}</span></li>{% endfor %}</ul></div>
+  <div class="card"><h3>Joylashuv</h3><div class="map" style="height:130px"><span class="pin">📍 Toshkent</span></div></div>
+</aside>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Kitoblar olami</h3><p>Kitobxonlar, talabalar va adabiyot ixlosmandlari uchun maskan.</p></div>
+      <div><h3>Bo‘limlar</h3><a href="{{ url_for('home') }}">Asosiy</a><br><a href="{{ url_for('catalog_home') }}">Kitoblar</a><br><a href="{{ url_for('news_list') }}">Yangiliklar</a><br><a href="{{ url_for('contact') }}">Aloqa</a></div>
+      <div><h3>Aloqa (namuna)</h3><p>info@kitoblar-olami.example<br>+998 00 000-00-00<br>Toshkent shahri</p></div>
+      <div><h3>Ijtimoiy tarmoqlar</h3><a href="https://telegram.org">Telegram</a><br><a href="https://www.instagram.com">Instagram</a><br><a href="https://www.youtube.com">YouTube</a></div>
+    </div>
+    <div class="copy">© {{ today.year }} Kitoblar olami. Barcha huquqlar himoyalangan.</div>
+  </div>
+</footer>
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
+</body>
+</html>

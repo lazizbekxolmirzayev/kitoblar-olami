@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block content %}
+<h1>Mening javonim</h1>
+{% for key,name in STATUSES.items() %}{% set items=rows|selectattr('status','equalto',key)|list %}
+<h2>{{ name }} ({{ items|length }})</h2>
+<div class="grid">{% for b in items %}{{ card(b) }}{% else %}<p class="note">Bu ro‘yxat bo‘sh.</p>{% endfor %}</div>{% endfor %}
+{% endblock %}

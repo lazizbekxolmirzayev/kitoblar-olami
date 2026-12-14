@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block content %}
+<h1>Boshqaruv paneli</h1>
+{% macro remove(table, id) %}<form class="inline" method="post" action="{{ url_for('delete', table=table, item_id=id) }}" data-confirm="Rostdan ham o‘chirilsinmi?"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn alt">O‘chirish</button></form>{% endmacro %}
+{% for table, heading, items in [('books','Kitoblar',books),('news','Yangiliklar',news)] %}
+<h2>{{ heading }} ({{ items|length }})</h2><p><a class="btn" href="{{ url_for('edit', table=table) }}">Yangi qo‘shish</a></p>
+<div class="scroll"><table class="list">{% for x in items %}<tr><td>{{ x.title }}</td><td><a href="{{ url_for('edit', table=table, item_id=x.id) }}">Tahrirlash</a></td><td>{{ remove(table, x.id) }}</td></tr>{% endfor %}</table></div>
+{% endfor %}
+<h2>Xabarlar ({{ messages|length }})</h2>
+{% for m in messages %}<div class="post"><strong>{{ m.name }}</strong> · {{ m.email }} <span class="by">· {{ m.created|sana }}</span><p>{{ m.text }}</p>{{ remove('messages', m.id) }}</div>{% else %}<p>Xabar yo‘q.</p>{% endfor %}
+{% endblock %}

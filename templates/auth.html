@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block content %}
+<h1>{{ 'Ro‘yxatdan o‘tish' if register else 'Kirish' }}</h1>
+<form class="form" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  {% if register %}<label>Ismingiz<input name="name" required maxlength="60" value="{{ request.form.name }}"></label>{% endif %}
+  <label>Elektron pochta<input name="email" type="email" required value="{{ request.form.email }}"></label>
+  <label>Parol<input name="password" type="password" required {% if register %}minlength="8" autocomplete="new-password"{% endif %}></label>
+  <div><button class="btn">{{ 'Hisob yaratish' if register else 'Kirish' }}</button></div>
+</form>
+{% endblock %}

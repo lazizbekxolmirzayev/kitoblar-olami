@@ -1,21 +1,41 @@
 # Kitoblar olami
 
-Kitobxonlar, talabalar va adabiyot ixlosmandlari uchun o‘zbek tilidagi veb-sayt (demo).
+O‘zbek tilidagi kitobxonlar sayti (Flask + SQLite).
 
 ## Imkoniyatlar
-- Sahifalar: Asosiy, Kitoblar, Badiiy, Ilmiy, Yangiliklar, Aloqa, Saqlanganlar
-- Qidiruv, janr filtrlari, kitob haqida batafsil oyna
-- Kitoblarni saqlash (brauzer xotirasida)
-- Kunduzgi va tungi rejim, telefonga moslashgan ko‘rinish
+- Kitoblar katalogi: qidiruv, janr filtri, saralash, sahifalash
+- Ro‘yxatdan o‘tish va kirish
+- Kitobga baho va sharh, shaxsiy javon (o‘qimoqchiman / o‘qiyapman / o‘qidim)
+- Yangiliklar va aloqa shakli (xabarlar bazaga saqlanadi)
+- Admin panel: kitob va yangilik qo‘shish, tahrirlash, o‘chirish, xabarlarni o‘qish
+- Tungi rejim
+- Kitob muqovalari: xorijiy nashrlar Open Library’dan, qolganlari admin paneldan yuklanadi
 
 ## Ishga tushirish
-`index.html` faylini brauzerda oching. O‘rnatish kerak emas.
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+flask --app app create-admin     # admin hisobini yaratish
+flask --app app run
+```
+Sayt http://127.0.0.1:5000 manzilida ochiladi.
 
-## Tuzilishi
-- `index.html` — sahifalar
-- `css/style.css` — dizayn
-- `js/data.js` — kitoblar va yangiliklar
-- `js/app.js` — sayt mantig‘i
+## Testlar
+```bash
+pip install pytest
+python -m pytest
+```
 
-## Eslatma
-Yangiliklar, manzil va aloqa ma’lumotlari namuna. Aloqa shakli xabarni hech qayerga yubormaydi.
+## Internetga joylash
+GitHub Pages bu saytni ishlata olmaydi, chunki server kerak. Render, Railway yoki PythonAnywhere’dan foydalaning.
+
+- Ishga tushirish buyrug‘i: `gunicorn "app:create_app()"`
+- Muhit o‘zgaruvchilari: `SECRET_KEY` (uzun tasodifiy satr), `COOKIE_SECURE=1`, `DATABASE` (doimiy diskdagi fayl yo‘li)
+- `DATABASE` doimiy diskda bo‘lmasa, qayta joylashda ma’lumotlar o‘chib ketadi.
+
+## Hali qilinmagan
+- Parolni tiklash va pochtani tasdiqlash
+- Kirish urinishlarini cheklash
+- Ba’zi kitoblarda muqova yo‘q: admin paneldan yuklanadi
+- Haqiqiy manzil, telefon va ijtimoiy tarmoq havolalari (hozir namuna)

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block content %}
+<h1>Yangiliklar</h1>
+{% for n in news %}<article class="post"><span class="tag">{{ n.category }}</span> <span class="by">· {{ n.date|sana }}</span><h3><a href="{{ url_for('news_item', news_id=n.id) }}">{{ n.title }}</a></h3><p>{{ n.lead }}</p><a href="{{ url_for('news_item', news_id=n.id) }}">To‘liq o‘qish →</a></article>{% else %}<p>Hozircha yangilik yo‘q.</p>{% endfor %}
+{% endblock %}

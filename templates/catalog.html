@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block content %}
+<h1>{{ SECTIONS[section] if section else 'Qidiruv' }}</h1>
+<form class="filters">
+  <label>Qidiruv<input name="q" value="{{ q }}"></label>
+  <label>Janr<select name="janr"><option value="">Barchasi</option>{% for x in genres %}<option {% if x==genre %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></label>
+  <label>Tartib<select name="tartib">{% for key,name in [('nomi','Nomi bo‘yicha'),('muallif','Muallif bo‘yicha'),('baho','Bahosi bo‘yicha'),('yangi','Yangi qo‘shilgan')] %}<option value="{{ key }}" {% if key==order %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+  <button class="btn">Ko‘rsatish</button>
+</form>
+<p class="note">{{ total }} ta kitob topildi.</p>
+<div class="grid">{% for b in books %}{{ card(b) }}{% else %}<p>Mos kitob topilmadi. Boshqa so‘z yoki janrni sinab ko‘ring.</p>{% endfor %}</div>
+{% if pages>1 %}<div class="pager">
+  {% if page>1 %}<a class="btn alt" href="{{ url_for('catalog', section=section, q=q, janr=genre, tartib=order, bet=page-1) }}">← Oldingi</a>{% endif %}
+  <span>{{ page }} / {{ pages }}</span>
+  {% if page<pages %}<a class="btn alt" href="{{ url_for('catalog', section=section, q=q, janr=genre, tartib=order, bet=page+1) }}">Keyingi →</a>{% endif %}
+</div>{% endif %}
+{% if news %}<h2>Yangiliklardan</h2>{% for n in news %}<p><a href="{{ url_for('news_item', news_id=n.id) }}">{{ n.title }}</a></p>{% endfor %}{% endif %}
+{% endblock %}

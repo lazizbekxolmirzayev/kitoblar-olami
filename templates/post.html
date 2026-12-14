@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block content %}
+<span class="tag">{{ post.category }}</span> <span class="by">· {{ post.date|sana }}</span>
+<h1>{{ post.title }}</h1><p><strong>{{ post.lead }}</strong></p><p style="white-space:pre-line">{{ post.body }}</p>
+<p><a href="{{ url_for('news_list') }}">← Barcha yangiliklar</a></p>
+{% endblock %}

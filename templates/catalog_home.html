@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block content %}
+<h1>Kitoblar katalogi</h1>
+<p>Katalog ikki bo‘limdan iborat. Qiziqishingizga mosini tanlang.</p>
+<div class="cats">
+  <div class="cat" style="background:#7b2334"><h2>Badiiy kitoblar</h2><p>Jahon va o‘zbek adabiyoti: romanlar, qissalar, hikoyalar va she’riyat.</p><a class="btn" href="{{ url_for('catalog', section='badiiy') }}">Badiiy kitoblarga o‘tish</a></div>
+  <div class="cat" style="background:#1f2d52"><h2>Ilmiy kitoblar</h2><p>Tarix, falsafa, psixologiya, texnologiya, tabiiy fanlar va o‘quv adabiyotlari.</p><a class="btn" href="{{ url_for('catalog', section='ilmiy') }}">Ilmiy kitoblarga o‘tish</a></div>
+</div>
+<h2>Kitob tanlash bo‘yicha tavsiyalar</h2>
+<div class="grid">
+  <div class="card"><h3>Maqsadni belgilang</h3><p>Dam olish, o‘rganish yoki imtihonga tayyorlanish — har biriga boshqa kitob mos keladi.</p></div>
+  <div class="card"><h3>Avval 10 bet o‘qing</h3><p>Muallif uslubi sizga yoqishini kichik parchadan bilib olasiz.</p></div>
+  <div class="card"><h3>Sharhlarni o‘qing</h3><p>Boshqa kitobxonlarning fikri tanlashni osonlashtiradi.</p></div>
+</div>
+{% endblock %}
