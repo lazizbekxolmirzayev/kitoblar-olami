@@ -18,7 +18,8 @@ STATUSES = {"want": "O‘qimoqchiman", "reading": "O‘qiyapman", "done": "O‘q
 MONTHS = "yanvar fevral mart aprel may iyun iyul avgust sentyabr oktyabr noyabr dekabr".split()
 PER_PAGE = 9
 # seed.json dagi kitoblar uchun chizilgan muqovalar: nomi -> static/covers/<raqam>.svg
-ART = {b["title"]: i for i, b in enumerate(json.loads((BASE / "seed.json").read_text(encoding="utf-8"))["books"], 1)}
+ART = {b["title"]: i for i, b in enumerate(json.loads((BASE / "seed.json").read_text(encoding="utf-8"))["books"], 1)
+       if (BASE / "static" / "covers" / f"{i}.svg").exists()}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT NOT NULL,
@@ -142,15 +143,19 @@ def create_app(db_path=None):
         with con:
             con.execute("ALTER TABLE books ADD COLUMN read_url TEXT NOT NULL DEFAULT ''")
             con.execute("ALTER TABLE books ADD COLUMN pdf TEXT NOT NULL DEFAULT ''")
-            have = {r["title"] for r in con.execute("SELECT title FROM books")}
-            if have:
-                con.executemany(insert, [b for b in seed["books"] if b["title"] not in have])
-                con.executemany("UPDATE books SET read_url=:read_url WHERE title=:title", seed["books"])
+            con.executemany("UPDATE books SET read_url=:read_url WHERE title=:title", seed["books"])
     if not con.execute("SELECT 1 FROM books").fetchone():
         with con:
-            con.executemany(insert, seed["books"])
             con.executemany("INSERT INTO news(date,category,title,lead,body) VALUES"
                             "(:date,:category,:title,:lead,:body)", seed["news"])
+    # seed.json ga keyin qo'shilgan kitoblar mavjud bazaga ham bir marta qo'shiladi;
+    # bir marta qo'shilgan kitobni admin o'chirsa, u qaytib kelmaydi
+    with con:
+        con.execute("CREATE TABLE IF NOT EXISTS seeded(title TEXT PRIMARY KEY)")
+        done = {r["title"] for r in con.execute("SELECT title FROM seeded")}
+        have = {r["title"] for r in con.execute("SELECT title FROM books")}
+        con.executemany(insert, [b for b in seed["books"] if b["title"] not in done | have])
+        con.executemany("INSERT OR IGNORE INTO seeded(title) VALUES(:title)", seed["books"])
     # Avval yaratilgan bazada muqovasi yo'q yoki Open Library'ga bog'langan kitoblarga
     # seed.json dagi (sayt ichidagi) muqovani qo'yish
     with con:
@@ -207,7 +212,18 @@ def create_app(db_path=None):
 
     @app.get("/")
     def home():
-        return render_template("home.html",
+        # Kategoriyalar: har bir janr, kitoblar soni va 3 ta muqova
+        cats = {}
+        for r in query("SELECT section, genre, id, title, author, cover FROM books ORDER BY id"):
+            c = cats.setdefault((r["section"], r["genre"]), {"section": r["section"], "genre": r["genre"], "books": []})
+            c["books"].append(r)
+        categories = sorted(cats.values(), key=lambda c: (-len(c["books"]), c["genre"]))
+        rows = [("Yangi qo‘shilganlar", url_for("catalog", section=None, tartib="yangi"),
+                 query("SELECT id, title, author, cover FROM books ORDER BY id DESC LIMIT 12"))]
+        rows += [(name, url_for("catalog", section=key),
+                  query(BOOKS + "WHERE b.section=? GROUP BY b.id ORDER BY votes DESC, b.id LIMIT 12", key))
+                 for key, name in SECTIONS.items()]
+        return render_template("home.html", categories=categories, rows=rows,
                                total=len(query("SELECT id FROM books")),
                                readable=len(query("SELECT id FROM books WHERE read_url<>'' OR pdf<>''")),
                                shelf=query("SELECT id, title, author, cover FROM books ORDER BY id"),

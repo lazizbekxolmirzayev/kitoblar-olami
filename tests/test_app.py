@@ -135,12 +135,42 @@ def test_old_database_is_upgraded(tmp_path):
     create_app(path)
     create_app(path)
     con = sqlite3.connect(path)
-    assert con.execute("SELECT COUNT(*) FROM books").fetchone()[0] == 44
+    assert con.execute("SELECT COUNT(*) FROM books").fetchone()[0] == 73
     assert con.execute("SELECT read_url FROM books WHERE id=1").fetchone()[0].startswith("https://")
 
 
 def test_shelf_links_every_book_with_cover(app):
     page = app.test_client().get("/").get_data(as_text=True)
     shelf = re.search(r'<nav class="shelf".*?</nav>', page, re.S).group(0)
-    assert len(re.findall(r'class="shelf-book" href="/kitob/\d+"', shelf)) == 44
-    assert shelf.count("<img ") == 44
+    assert len(re.findall(r'class="shelf-book" href="/kitob/\d+"', shelf)) == 73
+    assert shelf.count("<img ") == 73
+
+
+def test_new_seed_books_reach_existing_database(tmp_path):
+    import json
+    import sqlite3
+    import app as appmod
+    path = tmp_path / "live.db"
+    create_app(path)
+    con = sqlite3.connect(path)
+    last = json.loads((appmod.BASE / "seed.json").read_text(encoding="utf-8"))["books"][-1]["title"]
+    # Yangi kitob hali bo'lmagan eski bazani taqlid qilamiz, bittasini admin o'chirgan
+    con.execute("DELETE FROM books WHERE title=?", (last,))
+    con.execute("DELETE FROM seeded WHERE title=?", (last,))
+    con.execute("DELETE FROM books WHERE id=1")
+    con.commit()
+    create_app(path)
+    titles = [r[0] for r in con.execute("SELECT title FROM books")]
+    assert last in titles and "O‘tkan kunlar" not in titles
+    assert len(titles) == len(set(titles))
+
+
+def test_home_categories_link_to_filtered_catalog(app):
+    import html
+    client = app.test_client()
+    page = client.get("/").get_data(as_text=True)
+    links = [html.unescape(u) for u in re.findall(r'class="cat-tile"[^>]*href="([^"]+)"', page)]
+    assert len(links) >= 10
+    for link in links:
+        count = re.search(r'(\d+) ta kitob</span>', page[page.index(html.escape(link)):]).group(1)
+        assert f"{count} ta kitob topildi" in client.get(link).get_data(as_text=True)

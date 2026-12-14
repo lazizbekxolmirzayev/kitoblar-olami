@@ -395,6 +395,267 @@
    "summary": "Mehnat, o‘z ustida ishlash va ixtirolar haqida xotiralar.",
    "cover": "/static/muqovalar/44.jpg",
    "read_url": "https://www.gutenberg.org/ebooks/20203"
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Ikki eshik orasi",
+   "author": "O‘tkir Hoshimov",
+   "summary": "Urush yillari va undan keyingi og‘ir davrda bir necha oila taqdiri, sadoqat va xiyonat haqida roman.",
+   "cover": "/static/muqovalar/45.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Ufq",
+   "author": "Said Ahmad",
+   "summary": "Urush va front orti hayoti, qishloq odamlarining mehnati va sabri haqida trilogiya.",
+   "cover": "/static/muqovalar/46.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Qutlug‘ qon",
+   "author": "Oybek",
+   "summary": "XX asr boshidagi Turkiston: Yo‘lchining hayoti orqali ijtimoiy adolatsizlik tasviri.",
+   "cover": "/static/muqovalar/47.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Asrni qaritgan kun",
+   "author": "Chingiz Aytmatov",
+   "summary": "Cho‘l bekatidagi bir kun ichida xotira, insoniylik va manqurtlik haqidagi teran roman.",
+   "cover": "/static/muqovalar/48.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Alkimyogar",
+   "author": "Paulo Koelo",
+   "summary": "Cho‘pon Santyagoning orzusi ortidan qilgan sayohati — o‘z yo‘lini topish haqida ertak-roman.",
+   "cover": "/static/muqovalar/49.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "1984",
+   "author": "Jorj Oruell",
+   "summary": "Hamma narsa kuzatiladigan totalitar davlatda erkin fikrlashga uringan odam haqida.",
+   "cover": "/static/muqovalar/50.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Roman",
+   "title": "Buyuk Getsbi",
+   "author": "Frensis Skott Fitsjerald",
+   "summary": "1920-yillar Amerikasi: boylik, orzu va yo‘qotilgan muhabbat haqida qisqa roman.",
+   "cover": "/static/muqovalar/51.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Qissa",
+   "title": "Jamila",
+   "author": "Chingiz Aytmatov",
+   "summary": "Urush yillari qishlog‘ida tug‘ilgan sof muhabbat — jahon adabiyotining eng go‘zal qissalaridan.",
+   "cover": "/static/muqovalar/52.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Qissa",
+   "title": "Oq kema",
+   "author": "Chingiz Aytmatov",
+   "summary": "Tog‘ qishlog‘idagi yetim bolaning ertaklar va shafqatsiz haqiqat orasidagi olami.",
+   "cover": "/static/muqovalar/53.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Qissa",
+   "title": "Sariq devning o‘limi",
+   "author": "Xudoyberdi To‘xtaboyev",
+   "summary": "Hoshimjonning sehrli qalpoq bilan boshlangan kulgili va ibratli sarguzashtlari davomi.",
+   "cover": "/static/muqovalar/54.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Qissa",
+   "title": "Bolalik",
+   "author": "Oybek",
+   "summary": "Adibning Toshkentda o‘tgan bolalik yillari haqidagi iliq va samimiy xotiralari.",
+   "cover": "/static/muqovalar/55.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Qissa",
+   "title": "Sichqonlar va odamlar",
+   "author": "Jon Steynbek",
+   "summary": "Ikki ishchi do‘stning o‘z yeriga ega bo‘lish orzusi haqidagi ta’sirli qissa.",
+   "cover": "/static/muqovalar/56.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Hikoya",
+   "title": "Anor",
+   "author": "Abdulla Qahhor",
+   "summary": "Homilador xotinining bir dona anorga zorligi orqali qashshoqlik fojiasi ko‘rsatilgan hikoya.",
+   "cover": "/static/muqovalar/57.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "badiiy",
+   "genre": "Hikoya",
+   "title": "Bemor",
+   "author": "Abdulla Qahhor",
+   "summary": "Bemor xotinini davolatishga ojiz Sotiboldining achchiq qismati haqida.",
+   "cover": "/static/muqovalar/58.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Psixologiya",
+   "title": "Atom odatlar",
+   "author": "Jeyms Klir",
+   "summary": "Kichik odatlar qanday qilib katta natijalarga olib kelishini amaliy misollar bilan tushuntiradi.",
+   "cover": "/static/muqovalar/59.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Psixologiya",
+   "title": "Do‘st orttirish va odamlarga ta’sir o‘tkazish",
+   "author": "Deyl Karnegi",
+   "summary": "Muloqot, hurmat va ishonch qozonish bo‘yicha eng mashhur qo‘llanmalardan biri.",
+   "cover": "/static/muqovalar/60.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Psixologiya",
+   "title": "Emotsional intellekt",
+   "author": "Daniel Goulman",
+   "summary": "Hissiyotlarni anglash va boshqarish muvaffaqiyatda IQ dan ham muhimroq ekanini ko‘rsatadi.",
+   "cover": "/static/muqovalar/61.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Psixologiya",
+   "title": "Hayot mazmunini izlab",
+   "author": "Viktor Frankl",
+   "summary": "Konslagerdan omon qolgan psixiatrning hayot ma’nosi haqidagi kuzatishlari.",
+   "cover": "/static/muqovalar/62.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Tarix",
+   "title": "Temur tuzuklari",
+   "author": "Amir Temur",
+   "summary": "Sohibqironning davlat boshqaruvi, harbiy ish va adolat haqidagi o‘gitlari.",
+   "cover": "/static/muqovalar/63.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Tarix",
+   "title": "Sapiens",
+   "author": "Yuval Noy Harari",
+   "summary": "Ovchi-teruvchilardan bugungi kungacha — insoniyat tarixining qisqacha bayoni.",
+   "cover": "/static/muqovalar/64.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Falsafa",
+   "title": "Qutadg‘u bilig",
+   "author": "Yusuf Xos Hojib",
+   "summary": "Baxtga eltuvchi bilim: davlat, axloq va adolat haqidagi XI asr turkiy dostoni.",
+   "cover": "/static/muqovalar/65.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Iqtisodiyot",
+   "title": "Boy ota, kambag‘al ota",
+   "author": "Robert Kiyosaki",
+   "summary": "Pul, investitsiya va moliyaviy savodxonlik haqida ikki xil qarashni taqqoslaydi.",
+   "cover": "/static/muqovalar/66.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Iqtisodiyot",
+   "title": "Bobilning eng boy odami",
+   "author": "Jorj Kleyson",
+   "summary": "Qadimgi Bobil masallari orqali tejash va boylik orttirish qoidalari.",
+   "cover": "/static/muqovalar/67.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Texnologiya",
+   "title": "Toza kod",
+   "author": "Robert Martin",
+   "summary": "O‘qilishi oson va xatosiz dastur yozish bo‘yicha dasturchilar uchun qo‘llanma.",
+   "cover": "/static/muqovalar/68.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Texnologiya",
+   "title": "Pragmatik dasturchi",
+   "author": "Endryu Xant, Devid Tomas",
+   "summary": "Dasturchi sifatida o‘sish va loyihalarni to‘g‘ri yuritish bo‘yicha amaliy maslahatlar.",
+   "cover": "/static/muqovalar/69.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Tabiiy fanlar",
+   "title": "Kosmos",
+   "author": "Karl Sagan",
+   "summary": "Koinot, yulduzlar va inson aqlining kashfiyotlari haqida ilhombaxsh ommabop asar.",
+   "cover": "/static/muqovalar/70.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "Tabiiy fanlar",
+   "title": "Xudbin gen",
+   "author": "Richard Dokins",
+   "summary": "Evolyutsiyaga genlar nigohidan qarab, tirik mavjudotlar xulqini tushuntiradi.",
+   "cover": "/static/muqovalar/71.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "O‘quv-uslubiy",
+   "title": "Kitobni qanday o‘qish kerak",
+   "author": "Mortimer Adler",
+   "summary": "Kitobni chuqur tushunib o‘qishning bosqichlari va usullari haqida klassik qo‘llanma.",
+   "cover": "/static/muqovalar/72.jpg",
+   "read_url": ""
+  },
+  {
+   "section": "ilmiy",
+   "genre": "O‘quv-uslubiy",
+   "title": "Esda qoladigan ta’lim",
+   "author": "Piter Braun",
+   "summary": "O‘rganganni uzoq esda saqlash uchun ilmiy asoslangan o‘qish usullari.",
+   "cover": "/static/muqovalar/73.jpg",
+   "read_url": ""
   }
  ],
  "news": [
