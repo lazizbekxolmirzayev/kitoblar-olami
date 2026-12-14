@@ -187,7 +187,13 @@ def create_app(db_path=None):
     @app.context_processor
     def layout():
         today = date.today()
-        return dict(csrf=csrf, ART=ART, SECTIONS=SECTIONS, STATUSES=STATUSES, today=today,
+        # Kun kitobi: har kuni boshqa kitob, kun davomida o'zgarmaydi
+        ids = [r[0] for r in query("SELECT id FROM books WHERE cover<>'' ORDER BY id")]
+        daily = query("SELECT id, title, author, genre, cover FROM books WHERE id=?",
+                      ids[today.toordinal() % len(ids)])[0] if ids else None
+        return dict(csrf=csrf, ART=ART, SECTIONS=SECTIONS, STATUSES=STATUSES, today=today, daily=daily,
+                    side_genres=query("SELECT section, genre, COUNT(*) AS n FROM books GROUP BY section, genre "
+                                      "ORDER BY n DESC, genre"),
                     recent=query("SELECT id,title,date FROM news ORDER BY date DESC, id DESC LIMIT 3"))
 
     def login_required(view):

@@ -184,3 +184,9 @@ def test_book_page_shows_similar_books_of_same_genre(app):
     genre = re.search(r'<a href="/kitoblar/ilmiy\?janr=([^"]+)">', page).group(1)
     first = app.test_client().get(f"/kitob/{ids[0]}").get_data(as_text=True)
     assert f"janr={genre}" in first
+
+
+def test_sidebar_has_book_of_day_and_genres(app):
+    page = app.test_client().get("/aloqa").get_data(as_text=True)
+    assert "Kun kitobi" in page and re.search(r'class="daily-book" href="/kitob/\d+"', page)
+    assert len(re.findall(r'<a href="/kitoblar/(?:badiiy|ilmiy)\?janr=', page)) >= 10

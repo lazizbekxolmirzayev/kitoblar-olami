@@ -277,3 +277,19 @@ aside h3{color:var(--accent)}
   .read-bar span{flex:1;min-width:0;line-height:1.2}.read-bar b,.read-bar small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.read-bar small{color:#e8c978;font-size:.78rem}
   .read-bar .btn{background:#e8c978;border-color:#e8c978;color:#1f2d52;font-weight:700;padding:9px 22px}
 }
+
+/* ===== Yon panel: pastgacha bo'sh qolmasin ===== */
+.aside-sticky{display:grid;gap:16px;align-content:start}
+@media(min-width:861px){.aside-sticky{position:sticky;top:140px;max-height:calc(100vh - 156px);overflow-y:auto;scrollbar-width:none}}
+.daily-book{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink)}
+.daily-book img{flex:none;width:82px;aspect-ratio:3/4;object-fit:cover;border-radius:3px 7px 7px 3px;box-shadow:3px 5px 12px #0004;transition:translate .2s}
+.daily-book:hover img{translate:0 -3px}
+.daily-book>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.daily-book b{font:700 1rem/1.25 Literata,serif}
+.daily-book small{color:var(--muted);font-size:.85rem}
+.daily-book em{font-style:normal;font-size:.75rem;align-self:flex-start;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-top:2px}
+.daily-book .more{margin-top:6px;color:var(--accent);font-weight:600;font-size:.88rem}
+.genre-chips{display:flex;flex-wrap:wrap;gap:6px}
+.genre-chips a{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.84rem;text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
+.genre-chips a:hover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.genre-chips span{font-size:.72rem;color:var(--muted)}

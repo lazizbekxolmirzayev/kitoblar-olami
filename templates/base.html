@@ -38,6 +38,11 @@
   <div class="card" id="cal-box"></div>
   <div class="card"><h3>Oxirgi xabarlar</h3><ul>{% for n in recent %}<li><a href="{{ url_for('news_item', news_id=n.id) }}">{{ n.title }}</a><br><span class="by">{{ n.date|sana }}</span></li>{% endfor %}</ul></div>
   <div class="card"><h3>Joylashuv</h3><div class="mapbox"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=69.2647%2C41.3031%2C69.2947%2C41.3191&layer=mapnik&marker=41.3111%2C69.2797" title="Toshkent markazi xaritasi" loading="lazy"></iframe></div><p class="note">Toshkent shahri (namuna manzil)</p></div>
+  <div class="aside-sticky">
+    {% if daily %}<div class="card daily"><h3>Kun kitobi</h3>
+      <a class="daily-book" href="{{ url_for('book', book_id=daily.id) }}"><img src="{{ daily.cover|cover_src }}" alt="{{ daily.title }} muqovasi" loading="lazy"><span><b>{{ daily.title }}</b><small>{{ daily.author }}</small><em>{{ daily.genre }}</em><span class="more">Batafsil →</span></span></a></div>{% endif %}
+    <div class="card"><h3>Janrlar</h3><div class="genre-chips">{% for gnr in side_genres %}<a href="{{ url_for('catalog', section=gnr.section, janr=gnr.genre) }}">{{ gnr.genre }} <span>{{ gnr.n }}</span></a>{% endfor %}</div></div>
+  </div>
 </aside>
 </div>
 <footer>
