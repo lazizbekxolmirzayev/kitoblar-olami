@@ -1,7 +1,7 @@
 {% macro card(b) %}
 {% set colors=['#7b2334','#1f2d52','#7a4e2d','#2f5247','#5a3560'] %}
 <article class="card book">
-  <a href="{{ url_for('book', book_id=b.id) }}" class="cover" style="background:{{ colors[b.id % 5] }}">{{ b.title }}{% if b.cover %}<img src="{{ b.cover|cover_src }}" alt="{{ b.title }} muqovasi" loading="lazy" onerror="this.remove()">{% endif %}</a>
+  <a href="{{ url_for('book', book_id=b.id) }}" class="cover" style="background:{{ colors[b.id % 5] }}{% if b.title in ART %} url({{ url_for('static', filename='covers/%s.svg' % ART[b.title]) }}){% endif %}">{{ b.title }}<small>{{ b.author }}</small>{% if b.cover %}<img src="{{ b.cover|cover_src }}" alt="{{ b.title }} muqovasi" loading="lazy" onerror="this.remove()">{% endif %}</a>
   <span class="tag">{{ b.genre }}</span>
   <h3><a class="title-link" href="{{ url_for('book', book_id=b.id) }}">{{ b.title }}</a></h3>
   <span class="by">{{ b.author }}</span>

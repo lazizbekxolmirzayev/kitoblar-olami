@@ -1,5 +1,4 @@
 """Kitoblar olami: Flask + SQLite."""
-import calendar
 import json
 import os
 import secrets
@@ -18,6 +17,8 @@ SECTIONS = {"badiiy": "Badiiy kitoblar", "ilmiy": "Ilmiy kitoblar"}
 STATUSES = {"want": "O‘qimoqchiman", "reading": "O‘qiyapman", "done": "O‘qidim"}
 MONTHS = "yanvar fevral mart aprel may iyun iyul avgust sentyabr oktyabr noyabr dekabr".split()
 PER_PAGE = 9
+# seed.json dagi kitoblar uchun chizilgan muqovalar: nomi -> static/covers/<raqam>.svg
+ART = {b["title"]: i for i, b in enumerate(json.loads((BASE / "seed.json").read_text(encoding="utf-8"))["books"], 1)}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT NOT NULL,
@@ -154,9 +155,7 @@ def create_app(db_path=None):
     @app.context_processor
     def layout():
         today = date.today()
-        return dict(csrf=csrf, SECTIONS=SECTIONS, STATUSES=STATUSES, today=today,
-                    month_name=MONTHS[today.month - 1].title(),
-                    weeks=calendar.monthcalendar(today.year, today.month),
+        return dict(csrf=csrf, ART=ART, SECTIONS=SECTIONS, STATUSES=STATUSES, today=today,
                     recent=query("SELECT id,title,date FROM news ORDER BY date DESC, id DESC LIMIT 3"))
 
     def login_required(view):

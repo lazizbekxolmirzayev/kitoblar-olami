@@ -2,7 +2,7 @@
 {% from "_macros.html" import card %}
 {% block content %}
 <div class="detail">
-  <div class="cover" style="background:{{ ['#7b2334','#1f2d52','#7a4e2d','#2f5247','#5a3560'][book.id % 5] }}">{{ book.title }}{% if book.cover %}<img src="{{ book.cover|cover_src }}" alt="{{ book.title }} muqovasi" loading="lazy" onerror="this.remove()">{% endif %}</div>
+  <div class="cover" style="background:{{ ['#7b2334','#1f2d52','#7a4e2d','#2f5247','#5a3560'][book.id % 5] }}{% if book.title in ART %} url({{ url_for('static', filename='covers/%s.svg' % ART[book.title]) }}){% endif %}">{{ book.title }}<small>{{ book.author }}</small>{% if book.cover %}<img src="{{ book.cover|cover_src }}" alt="{{ book.title }} muqovasi" loading="lazy" onerror="this.remove()">{% endif %}</div>
   <div>
     <span class="tag">{{ SECTIONS[book.section] }} · {{ book.genre }}</span>
     <h1>{{ book.title }}</h1><p class="by">{{ book.author }}</p>
