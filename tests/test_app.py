@@ -54,7 +54,7 @@ def test_review_and_shelf(app):
     register(client)
     post(client, "/kitob/1/sharh", rating=4, text="Yaxshi asar")
     page = post(client, "/kitob/1/sharh", rating=5, text="Ajoyib <script>").get_data(as_text=True)
-    assert "★ 5.0 / 5 (1 ta baho)" in page and "&lt;script&gt;" in page
+    assert "★ 5.0 / 5</b> · 1 ta baho" in page and "&lt;script&gt;" in page
     post(client, "/kitob/1/javon", status="reading")
     assert "O‘qiyapman (1)" in client.get("/javonim").get_data(as_text=True)
 
@@ -174,3 +174,13 @@ def test_home_categories_link_to_filtered_catalog(app):
     for link in links:
         count = re.search(r'(\d+) ta kitob</span>', page[page.index(html.escape(link)):]).group(1)
         assert f"{count} ta kitob topildi" in client.get(link).get_data(as_text=True)
+
+
+def test_book_page_shows_similar_books_of_same_genre(app):
+    page = app.test_client().get("/kitob/60").get_data(as_text=True)
+    row = page[page.index("O‘xshash kitoblar"):]
+    ids = [int(x) for x in re.findall(r'class="mini-book" href="/kitob/(\d+)"', row)]
+    assert ids and 60 not in ids
+    genre = re.search(r'<a href="/kitoblar/ilmiy\?janr=([^"]+)">', page).group(1)
+    first = app.test_client().get(f"/kitob/{ids[0]}").get_data(as_text=True)
+    assert f"janr={genre}" in first

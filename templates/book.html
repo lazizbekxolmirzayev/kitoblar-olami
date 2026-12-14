@@ -1,31 +1,78 @@
 {% extends "base.html" %}
-{% from "_macros.html" import card %}
+{% block title %}{{ book.title }} — Kitoblar olami{% endblock %}
 {% block content %}
-<div class="detail">
-  <div class="cover" style="background:{{ ['#7b2334','#1f2d52','#7a4e2d','#2f5247','#5a3560'][book.id % 5] }}{% if book.title in ART %} url({{ url_for('static', filename='covers/%s.svg' % ART[book.title]) }}){% endif %}">{{ book.title }}<small>{{ book.author }}</small>{% if book.cover %}<img src="{{ book.cover|cover_src }}" alt="{{ book.title }} muqovasi" loading="lazy" onerror="this.remove()">{% endif %}</div>
-  <div>
-    <span class="tag">{{ SECTIONS[book.section] }} · {{ book.genre }}</span>
-    <h1>{{ book.title }}</h1><p class="by">{{ book.author }}</p>
-    <p class="stars">{% if book.votes %}★ {{ book.rating }} / 5 ({{ book.votes }} ta baho){% else %}Hali baholanmagan{% endif %}</p>
-    <p>{{ book.summary }}</p>
-    <p class="actions">{% if book.pdf %}<a class="btn" href="{{ url_for('pdf_file', name=book.pdf) }}" target="_blank">PDF o‘qish</a><a class="btn alt" href="{{ url_for('pdf_file', name=book.pdf) }}" download="{{ book.title }}.pdf">Yuklab olish</a>{% endif %}
-    {% if book.read_url %}<a class="btn" href="{{ book.read_url }}" target="_blank" rel="noopener">To‘liq matnni o‘qish</a>{% endif %}</p>
-    <p class="note">{% if book.pdf or book.read_url %}O‘qish uchun hisob shart emas.{% else %}Bu kitobning bepul to‘liq matni saytda yo‘q.{% endif %}</p>
-    {% if g.user %}<form method="post" action="{{ url_for('set_status', book_id=book.id) }}" class="filters">
-      <input type="hidden" name="csrf" value="{{ csrf() }}">
-      <label>Javonim<select name="status"><option value="">Javonda emas</option>{% for key,name in STATUSES.items() %}<option value="{{ key }}" {% if key==status %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
-      <button class="btn">Saqlash</button></form>
-    {% else %}<p><a href="{{ url_for('login') }}">Javonga qo‘shish va sharh yozish uchun kiring.</a></p>{% endif %}
+<nav class="crumbs" aria-label="Yo‘l"><a href="{{ url_for('home') }}">Asosiy</a><span>›</span><a href="{{ url_for('catalog', section=book.section) }}">{{ SECTIONS[book.section] }}</a><span>›</span><a href="{{ url_for('catalog', section=book.section, janr=book.genre) }}">{{ book.genre }}</a></nav>
+<section class="book-hero">
+  {% if book.cover %}<div class="book-hero-bg" style="background-image:url('{{ book.cover|cover_src }}')" aria-hidden="true"></div>{% endif %}
+  <div class="detail">
+    <div class="cover" style="background:{{ ['#7b2334','#1f2d52','#7a4e2d','#2f5247','#5a3560'][book.id % 5] }}{% if book.title in ART %} url({{ url_for('static', filename='covers/%s.svg' % ART[book.title]) }}){% endif %}">{{ book.title }}<small>{{ book.author }}</small>{% if book.cover %}<img src="{{ book.cover|cover_src }}" alt="{{ book.title }} muqovasi" onerror="this.remove()">{% endif %}</div>
+    <div class="book-info">
+      <h1>{{ book.title }}</h1>
+      <p class="by">{{ book.author }}</p>
+      <ul class="chips">
+        <li><a href="{{ url_for('catalog', section=book.section) }}">{{ SECTIONS[book.section] }}</a></li>
+        <li><a href="{{ url_for('catalog', section=book.section, janr=book.genre) }}">{{ book.genre }}</a></li>
+        <li class="rating">{% if book.votes %}<b>★ {{ book.rating }} / 5</b> · {{ book.votes }} ta baho{% else %}☆ Hali baholanmagan{% endif %}</li>
+      </ul>
+      <div class="actions read-actions">{% if book.pdf %}<a class="btn" href="{{ url_for('pdf_file', name=book.pdf) }}" target="_blank">PDF o‘qish</a><a class="btn alt" href="{{ url_for('pdf_file', name=book.pdf) }}" download="{{ book.title }}.pdf">Yuklab olish</a>{% endif %}
+        {% if book.read_url %}<a class="btn" href="{{ book.read_url }}" target="_blank" rel="noopener">To‘liq matnni o‘qish</a>{% endif %}</div>
+      <p class="note">{% if book.pdf or book.read_url %}O‘qish uchun hisob shart emas.{% else %}Bu kitobning bepul to‘liq matni saytda yo‘q.{% endif %}</p>
+    </div>
   </div>
-</div>
-<h2>Kitobxonlar sharhlari</h2>
-{% if g.user %}<form class="form" method="post" action="{{ url_for('review', book_id=book.id) }}">
-  <input type="hidden" name="csrf" value="{{ csrf() }}">
-  <label>Baho<select name="rating" required><option value="">Tanlang</option>{% for n in [5,4,3,2,1] %}<option value="{{ n }}" {% if mine and mine.rating==n %}selected{% endif %}>{{ '★'*n }}</option>{% endfor %}</select></label>
-  <label>Sharhingiz<textarea name="text" rows="4" required minlength="3" maxlength="2000">{{ draft or (mine.text if mine else "") }}</textarea></label>
-  <div><button class="btn">{{ 'Sharhni yangilash' if mine else 'Sharh qoldirish' }}</button></div>
-</form>{% endif %}
-{% for r in reviews %}<div class="post"><strong>{{ r.name }}</strong> <span class="stars">{{ '★'*r.rating }}</span> <span class="by">· {{ r.created|sana }}</span><p>{{ r.text }}</p>
-  {% if g.user and (g.user.is_admin or g.user.id==r.user_id) %}<form method="post" action="{{ url_for('delete_review', review_id=r.id) }}" data-confirm="Sharh o‘chirilsinmi?"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn alt">O‘chirish</button></form>{% endif %}
-</div>{% else %}<p>Birinchi sharhni siz qoldiring.</p>{% endfor %}
+</section>
+
+<section class="panel">
+  <h2>Kitob haqida</h2>
+  <p class="summary">{{ book.summary }}</p>
+  <dl class="facts">
+    <div><dt>Muallif</dt><dd>{{ book.author }}</dd></div>
+    <div><dt>Bo‘lim</dt><dd>{{ SECTIONS[book.section] }}</dd></div>
+    <div><dt>Janr</dt><dd>{{ book.genre }}</dd></div>
+    <div><dt>Sharhlar</dt><dd>{{ reviews|length }} ta</dd></div>
+  </dl>
+</section>
+
+<section class="panel">
+  <h2>Mening javonim</h2>
+  {% if g.user %}<form method="post" action="{{ url_for('set_status', book_id=book.id) }}" class="shelf-form">
+    <input type="hidden" name="csrf" value="{{ csrf() }}">
+    <div class="seg" role="radiogroup" aria-label="Javonim">
+      <label><input type="radio" name="status" value="" {% if not status %}checked{% endif %}><span>Javonda emas</span></label>
+      {% for key,name in STATUSES.items() %}<label><input type="radio" name="status" value="{{ key }}" {% if key==status %}checked{% endif %}><span>{{ name }}</span></label>{% endfor %}
+    </div>
+    <button class="btn">Saqlash</button></form>
+  {% else %}<div class="login-box"><p>Kitobni javoningizga qo‘shish va sharh yozish uchun hisobingizga kiring.</p><a class="btn" href="{{ url_for('login', keyin=book.id) }}">Kirish</a><a class="btn alt" href="{{ url_for('register') }}">Ro‘yxatdan o‘tish</a></div>{% endif %}
+</section>
+
+<section class="panel">
+  <h2>Kitobxonlar sharhlari{% if reviews %} <span class="count">{{ reviews|length }}</span>{% endif %}</h2>
+  {% if g.user %}<form class="form review-form" method="post" action="{{ url_for('review', book_id=book.id) }}">
+    <input type="hidden" name="csrf" value="{{ csrf() }}">
+    <label>Baho<select name="rating" required><option value="">Tanlang</option>{% for n in [5,4,3,2,1] %}<option value="{{ n }}" {% if mine and mine.rating==n %}selected{% endif %}>{{ '★'*n }}</option>{% endfor %}</select></label>
+    <label>Sharhingiz<textarea name="text" rows="4" required minlength="3" maxlength="2000">{{ draft or (mine.text if mine else "") }}</textarea></label>
+    <div><button class="btn">{{ 'Sharhni yangilash' if mine else 'Sharh qoldirish' }}</button></div>
+  </form>{% endif %}
+  {% for r in reviews %}<div class="review"><span class="avatar" aria-hidden="true">{{ r.name[:1]|upper }}</span><div>
+    <p class="review-head"><strong>{{ r.name }}</strong> <span class="stars">{{ '★'*r.rating }}</span> <span class="by">· {{ r.created|sana }}</span></p><p>{{ r.text }}</p>
+    {% if g.user and (g.user.is_admin or g.user.id==r.user_id) %}<form method="post" action="{{ url_for('delete_review', review_id=r.id) }}" data-confirm="Sharh o‘chirilsinmi?"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn alt">O‘chirish</button></form>{% endif %}
+  </div></div>{% else %}<p class="empty">Hali sharh yo‘q. Birinchi sharhni siz qoldiring.</p>{% endfor %}
+</section>
+
+{% if similar %}<div class="row-head"><h2>O‘xshash kitoblar</h2><a href="{{ url_for('catalog', section=book.section, janr=book.genre) }}">Barchasi →</a></div>
+<div class="book-row">{% for b in similar %}
+  <a class="mini-book" href="{{ url_for('book', book_id=b.id) }}">
+    <span class="mini-cover" style="background:{{ ['#7b2334','#3a4f86','#7a4e2d','#2f5247','#5a3560'][b.id % 5] }}"><span>{{ b.title }}</span>{% if b.cover %}<img src="{{ b.cover|cover_src }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}</span>
+    <strong>{{ b.title }}</strong><small>{{ b.author }}</small>
+  </a>{% endfor %}
+</div>{% endif %}
+
+{% if book.read_url or book.pdf %}<div class="read-bar" hidden><span><b>{{ book.title }}</b><small>{{ book.author }}</small></span><a class="btn" href="{{ book.read_url or url_for('pdf_file', name=book.pdf) }}" target="_blank" rel="noopener">O‘qish</a></div>
+<script>
+  // Pastki "O'qish" paneli yuqoridagi katta tugma ko'rinmay qolgandagina chiqadi
+  (function () {
+    var bar = document.querySelector('.read-bar'), top = document.querySelector('.read-actions');
+    if (!bar || !top || !('IntersectionObserver' in window)) { if (bar) bar.hidden = false; return; }
+    new IntersectionObserver(function (e) { bar.hidden = e[0].isIntersecting || e[0].boundingClientRect.top > 0; }).observe(top);
+  })();
+</script>{% endif %}
 {% endblock %}

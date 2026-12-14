@@ -275,7 +275,10 @@ def create_app(db_path=None):
         mine = next((r for r in reviews if g.user and r["user_id"] == g.user["id"]), None)
         status = query("SELECT status FROM shelf WHERE user_id=? AND book_id=?",
                        g.user["id"] if g.user else 0, book_id)
+        similar = query("SELECT id, title, author, cover FROM books WHERE id<>? ORDER BY genre<>?, section<>?, "
+                        "abs(id-?) LIMIT 12", book_id, item["genre"], item["section"], book_id)
         return render_template("book.html", book=item, reviews=reviews, mine=mine, draft=session.pop("draft", ""),
+                               similar=similar,
                                status=status[0][0] if status else "")
 
     @app.post("/kitob/<int:book_id>/sharh")
