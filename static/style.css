@@ -64,7 +64,7 @@ select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(-
 
 /* Bezaklar */
 :root{--gold:#c59a48}
-body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2748%27%20height%3D%2748%27%20fill%3D%27none%27%20stroke%3D%27%238a5a36%27%20stroke-opacity%3D%270.07%27%3E%3Cpath%20d%3D%27M14%2014h20v20H14z%27/%3E%3Cpath%20d%3D%27M24%2010l14%2014-14%2014-14-14z%27/%3E%3Cpath%20d%3D%27M0%2024h10M38%2024h10M24%200v10M24%2038v10%27/%3E%3C/svg%3E")}
+body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2748%27%20height%3D%2748%27%20fill%3D%27none%27%20stroke%3D%27%238a5a36%27%20stroke-opacity%3D%270.045%27%3E%3Cpath%20d%3D%27M14%2014h20v20H14z%27/%3E%3Cpath%20d%3D%27M24%2010l14%2014-14%2014-14-14z%27/%3E%3Cpath%20d%3D%27M0%2024h10M38%2024h10M24%200v10M24%2038v10%27/%3E%3C/svg%3E")}
 header{box-shadow:0 4px 18px #0000000f}
 header::before{content:"";display:block;height:14px;background:var(--navy) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2748%27%20height%3D%2748%27%20fill%3D%27none%27%20stroke%3D%27%23e3c17c%27%20stroke-opacity%3D%270.45%27%3E%3Cpath%20d%3D%27M14%2014h20v20H14z%27/%3E%3Cpath%20d%3D%27M24%2010l14%2014-14%2014-14-14z%27/%3E%3Cpath%20d%3D%27M0%2024h10M38%2024h10M24%200v10M24%2038v10%27/%3E%3C/svg%3E");border-bottom:2px solid var(--gold)}
 .logo::before{content:"❦";color:var(--gold);margin-right:8px}
@@ -111,7 +111,7 @@ img,iframe{max-width:100%}main,aside,.card,.post{overflow-wrap:anywhere;min-widt
   aside{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 }
 @media(max-width:700px){
-  header{position:sticky}
+  header{position:static}
   .burger{display:block}
   .top{gap:8px}.logo{margin-right:auto}
   .top .search{order:3;flex-basis:100%;max-width:none}
@@ -136,3 +136,14 @@ img,iframe{max-width:100%}main,aside,.card,.post{overflow-wrap:anywhere;min-widt
   .detail .cover{width:180px;margin:0 auto}
   input,select,textarea{font-size:16px}
 }
+
+/* Dizayn tuzatishlari */
+button.cover{border:0;border-left:9px solid #0004;cursor:pointer;font:italic 500 1rem Literata,serif;color:#fdf8ee}
+.cover{box-shadow:4px 6px 14px #00000040,inset 0 110px 60px -40px #000a}
+.cover small{letter-spacing:.04em}
+.spine{min-width:30px}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;margin:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:30px;box-shadow:0 8px 24px #0005;z-index:20;width:max-content;max-width:90vw}
+dialog{text-align:center}dialog .cover{width:150px;margin:0 auto 16px;display:flex}dialog .actions{justify-content:center}
+main>section{animation:in .25s ease-out}@keyframes in{from{translate:0 8px}to{translate:0 0}}
+@media(hover:none){main .card:hover,.btn:hover,.spine:hover{translate:none}}
+@media(min-width:701px){html{scroll-padding-top:150px}}

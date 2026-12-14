@@ -19,7 +19,7 @@
 {% if g.user %}<form class="form" method="post" action="{{ url_for('review', book_id=book.id) }}">
   <input type="hidden" name="csrf" value="{{ csrf() }}">
   <label>Baho<select name="rating" required><option value="">Tanlang</option>{% for n in [5,4,3,2,1] %}<option value="{{ n }}" {% if mine and mine.rating==n %}selected{% endif %}>{{ '★'*n }}</option>{% endfor %}</select></label>
-  <label>Sharhingiz<textarea name="text" rows="4" required minlength="3" maxlength="2000">{{ mine.text if mine }}</textarea></label>
+  <label>Sharhingiz<textarea name="text" rows="4" required minlength="3" maxlength="2000">{{ draft or (mine.text if mine else "") }}</textarea></label>
   <div><button class="btn">{{ 'Sharhni yangilash' if mine else 'Sharh qoldirish' }}</button></div>
 </form>{% endif %}
 {% for r in reviews %}<div class="post"><strong>{{ r.name }}</strong> <span class="stars">{{ '★'*r.rating }}</span> <span class="by">· {{ r.created|sana }}</span><p>{{ r.text }}</p>

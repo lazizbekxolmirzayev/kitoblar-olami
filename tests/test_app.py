@@ -97,3 +97,14 @@ def test_cover_upload(app):
     assert client.get(src).status_code == 200
     post(client, "/admin/books/1", cover_remove="1", **book)
     assert client.get(src).status_code == 404
+
+
+def test_login_returns_to_book_and_draft_is_kept(app):
+    client = app.test_client()
+    register(client)
+    page = post(client, "/kitob/1/sharh", rating=0, text="Uzun sharh matni").get_data(as_text=True)
+    assert "Uzun sharh matni" in page
+    post(client, "/chiqish")
+    assert post(client, "/kitob/2/javon", status="want").request.url.endswith("/kirish?keyin=2")
+    done = post(client, "/kirish?keyin=2", "/kirish", email="a@example.com", password="parol12345")
+    assert done.request.path == "/kitob/2"

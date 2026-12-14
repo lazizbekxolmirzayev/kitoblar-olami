@@ -163,7 +163,7 @@ def create_app(db_path=None):
         def wrapped(*args, **kwargs):
             if not g.user:
                 flash("Buning uchun avval hisobingizga kiring.", "error")
-                return redirect(url_for("login"))
+                return redirect(url_for("login", keyin=request.view_args.get("book_id")))
             return view(*args, **kwargs)
         return wrapped
 
@@ -181,7 +181,7 @@ def create_app(db_path=None):
     @app.get("/")
     def home():
         return render_template("home.html",
-                               spines=query("SELECT title FROM books WHERE length(title)<=17 ORDER BY id LIMIT 18"),
+                               spines=query("SELECT title FROM books WHERE length(title)<=26 ORDER BY id LIMIT 16"),
                                books=query(BOOKS + "GROUP BY b.id ORDER BY rating DESC, b.id LIMIT 3"),
                                news=query("SELECT * FROM news ORDER BY date DESC, id DESC LIMIT 2"))
 
@@ -230,7 +230,7 @@ def create_app(db_path=None):
         mine = next((r for r in reviews if g.user and r["user_id"] == g.user["id"]), None)
         status = query("SELECT status FROM shelf WHERE user_id=? AND book_id=?",
                        g.user["id"] if g.user else 0, book_id)
-        return render_template("book.html", book=item, reviews=reviews, mine=mine,
+        return render_template("book.html", book=item, reviews=reviews, mine=mine, draft=session.pop("draft", ""),
                                status=status[0][0] if status else "")
 
     @app.post("/kitob/<int:book_id>/sharh")
@@ -241,6 +241,7 @@ def create_app(db_path=None):
         text = request.form.get("text", "").strip()
         if not 1 <= rating <= 5 or not 3 <= len(text) <= 2000:
             flash("Baho tanlang va 3–2000 belgili sharh yozing.", "error")
+            session["draft"] = text[:2000]
         else:
             run("INSERT INTO reviews(book_id,user_id,rating,text) VALUES(?,?,?,?) "
                 "ON CONFLICT(book_id,user_id) DO UPDATE SET rating=excluded.rating, text=excluded.text",
@@ -328,7 +329,8 @@ def create_app(db_path=None):
                                 (request.form.get("email", "").strip().lower(),)).fetchone()
             if user and check_password_hash(user["password"], request.form.get("password", "")):
                 sign_in(user["id"])
-                return redirect(url_for("home"))
+                book_id = request.args.get("keyin", type=int)
+                return redirect(url_for("book", book_id=book_id) if book_id else url_for("home"))
             flash("Elektron pochta yoki parol noto‘g‘ri.", "error")
         return render_template("auth.html", register=False)
 
