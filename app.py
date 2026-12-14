@@ -182,6 +182,7 @@ def create_app(db_path=None):
     @app.get("/")
     def home():
         return render_template("home.html",
+                               spines=query("SELECT title FROM books WHERE length(title)<=17 ORDER BY id LIMIT 18"),
                                books=query(BOOKS + "GROUP BY b.id ORDER BY rating DESC, b.id LIMIT 3"),
                                news=query("SELECT * FROM news ORDER BY date DESC, id DESC LIMIT 2"))
 
