@@ -104,3 +104,35 @@ footer{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www
 td.sun{color:var(--accent)}
 .mapbox{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-bottom:8px}
 .mapbox img,.mapbox iframe{display:block;width:100%;border:0;height:150px;object-fit:cover}.mapbox.big img,.mapbox.big iframe{height:300px}
+/* Moslashuvchan ko'rinish */
+img,iframe{max-width:100%}main,aside,.card,.post{overflow-wrap:anywhere;min-width:0}
+.burger{display:none;font-size:1.4rem;line-height:1;background:none;color:var(--ink);border:1px solid var(--wood);border-radius:6px;padding:8px 12px;cursor:pointer}
+@media(max-width:860px){
+  aside{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+}
+@media(max-width:700px){
+  header{position:sticky}
+  .burger{display:block}
+  .top{gap:8px}.logo{margin-right:auto}
+  .top .search{order:3;flex-basis:100%;max-width:none}
+  .top .user{order:4;width:100%}
+  nav.main{display:none;flex-direction:column;gap:0}
+  nav.main.open{display:flex;max-height:60vh;overflow-y:auto}
+  nav.main>a,.drop>a{padding:11px 8px}
+  .drop .sub{display:block;position:static;box-shadow:none;border:0;background:none;padding-left:18px}
+  header .top{padding-bottom:10px}
+  #theme{padding:5px 10px;font-size:.9rem}
+}
+@media(max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:0 12px}
+  .hero{padding:30px 20px 0}.hero .btn{display:block;text-align:center;margin-right:0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .grid .card{padding:12px}.grid .card:not(.book){grid-column:1/-1}
+  .grid .book p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .grid .cover{width:88%;padding:18px 6px 6px;font-size:.85rem}.cover small{font-size:.6rem}
+  .actions .btn{flex:1}
+  aside{grid-template-columns:minmax(0,1fr)}
+  .detail .cover{width:180px;margin:0 auto}
+  input,select,textarea{font-size:16px}
+}
