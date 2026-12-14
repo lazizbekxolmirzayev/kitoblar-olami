@@ -208,6 +208,8 @@ def create_app(db_path=None):
     @app.get("/")
     def home():
         return render_template("home.html",
+                               total=len(query("SELECT id FROM books")),
+                               readable=len(query("SELECT id FROM books WHERE read_url<>'' OR pdf<>''")),
                                shelf=query("SELECT id, title, author, cover FROM books ORDER BY id"),
                                books=query(BOOKS + "GROUP BY b.id ORDER BY rating DESC, b.id LIMIT 3"),
                                news=query("SELECT * FROM news ORDER BY date DESC, id DESC LIMIT 2"))
