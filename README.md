@@ -28,7 +28,13 @@ python -m pytest
 ```
 
 ## Internetga joylash
-GitHub Pages bu saytni ishlata olmaydi, chunki server kerak. Render, Railway yoki PythonAnywhere’dan foydalaning.
+### Vercel
+`vercel.json` barcha so‘rovlarni `api/index.py` orqali Flask ilovasiga yuboradi.
+- Muhit o‘zgaruvchisi: `SECRET_KEY` (uzun tasodifiy satr), `COOKIE_SECURE=1`
+- Vercel’da baza `/tmp` da turadi va vaqti-vaqti bilan tozalanadi: ro‘yxatdan o‘tganlar, sharhlar va yuklangan muqovalar yo‘qolishi mumkin. Doimiy saqlash uchun tashqi baza kerak.
+
+### Render, Railway, PythonAnywhere
+GitHub Pages bu saytni ishlata olmaydi, chunki server kerak.
 
 - Ishga tushirish buyrug‘i: `gunicorn "app:create_app()"`
 - Muhit o‘zgaruvchilari: `SECRET_KEY` (uzun tasodifiy satr), `COOKIE_SECURE=1`, `DATABASE` (doimiy diskdagi fayl yo‘li)

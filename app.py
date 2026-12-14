@@ -71,7 +71,9 @@ def secret_key(data_dir):
 
 def create_app(db_path=None):
     app = Flask(__name__)
-    db_path = Path(db_path or os.environ.get("DATABASE") or BASE / "data" / "kitoblar.db")
+    # Vercel'da loyiha papkasi faqat o'qish uchun, yozish mumkin bo'lgan joy faqat /tmp
+    default_db = Path("/tmp/kitoblar.db") if os.environ.get("VERCEL") else BASE / "data" / "kitoblar.db"
+    db_path = Path(db_path or os.environ.get("DATABASE") or default_db)
     db_path.parent.mkdir(parents=True, exist_ok=True)
     app.config.update(
         SECRET_KEY=secret_key(db_path.parent),
