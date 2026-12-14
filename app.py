@@ -89,10 +89,10 @@ def create_app(db_path=None):
 
     @app.template_filter("cover_src")
     def cover_src(value):
-        return value if value.startswith("https://") else url_for("cover_file", name=value)
+        return value if value.startswith(("https://", "/static/")) else url_for("cover_file", name=value)
 
     def remove_cover(value):
-        if value and not value.startswith("https://"):
+        if value and not value.startswith(("https://", "/static/")):
             (covers / value).unlink(missing_ok=True)
 
     def connect():
@@ -131,6 +131,11 @@ def create_app(db_path=None):
                             "(:section,:genre,:title,:author,:summary,:cover)", seed["books"])
             con.executemany("INSERT INTO news(date,category,title,lead,body) VALUES"
                             "(:date,:category,:title,:lead,:body)", seed["news"])
+    # Avval yaratilgan bazada muqovasi yo'q kitoblarga seed.json dagi muqovani qo'yish
+    with con:
+        for b in json.loads((BASE / "seed.json").read_text(encoding="utf-8"))["books"]:
+            if b["cover"]:
+                con.execute("UPDATE books SET cover=? WHERE title=? AND cover=''", (b["cover"], b["title"]))
     con.close()
 
     @app.before_request

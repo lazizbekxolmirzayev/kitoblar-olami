@@ -6,7 +6,7 @@
    "title": "O‘tkan kunlar",
    "author": "Abdulla Qodiriy",
    "summary": "Otabek va Kumush taqdiri orqali XIX asr Turkiston hayoti tasvirlangan ilk o‘zbek romani.",
-   "cover": ""
+   "cover": "/static/muqovalar/1.jpg"
   },
   {
    "section": "badiiy",
@@ -14,7 +14,7 @@
    "title": "Kecha va kunduz",
    "author": "Cho‘lpon",
    "summary": "Zebi hayoti misolida mustamlaka davridagi jamiyat va ayol qismati.",
-   "cover": ""
+   "cover": "/static/muqovalar/2.jpg"
   },
   {
    "section": "badiiy",
@@ -30,7 +30,7 @@
    "title": "Shum bola",
    "author": "G‘afur G‘ulom",
    "summary": "Uydan chiqib ketgan sho‘x bolaning kulgili va achchiq sarguzashtlari.",
-   "cover": ""
+   "cover": "/static/muqovalar/4.jpg"
   },
   {
    "section": "badiiy",
@@ -54,7 +54,7 @@
    "title": "O‘g‘ri",
    "author": "Abdulla Qahhor",
    "summary": "Ho‘kizini yo‘qotgan dehqon va amaldorlarning loqaydligi haqida o‘tkir hikoya.",
-   "cover": ""
+   "cover": "/static/muqovalar/7.jpg"
   },
   {
    "section": "badiiy",
@@ -62,7 +62,7 @@
    "title": "Xamsa",
    "author": "Alisher Navoiy",
    "summary": "Besh dostondan iborat, o‘zbek mumtoz adabiyotining cho‘qqisi.",
-   "cover": ""
+   "cover": "/static/muqovalar/8.jpg"
   },
   {
    "section": "ilmiy",
@@ -70,7 +70,7 @@
    "title": "Boburnoma",
    "author": "Zahiriddin Muhammad Bobur",
    "summary": "Muallif ko‘rgan yurtlar, voqealar va odamlar haqidagi nodir tarixiy-memuar asar.",
-   "cover": ""
+   "cover": "/static/muqovalar/9.jpg"
   },
   {
    "section": "ilmiy",
@@ -78,7 +78,7 @@
    "title": "Fozil odamlar shahri",
    "author": "Abu Nasr Forobiy",
    "summary": "Adolatli jamiyat va komil rahbar haqidagi falsafiy qarashlar.",
-   "cover": ""
+   "cover": "/static/muqovalar/10.jpg"
   },
   {
    "section": "ilmiy",

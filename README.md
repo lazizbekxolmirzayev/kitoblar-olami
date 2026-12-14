@@ -9,7 +9,7 @@ O‘zbek tilidagi kitobxonlar sayti (Flask + SQLite).
 - Yangiliklar va aloqa shakli (xabarlar bazaga saqlanadi)
 - Admin panel: kitob va yangilik qo‘shish, tahrirlash, o‘chirish, xabarlarni o‘qish
 - Tungi rejim
-- Kitob muqovalari: xorijiy nashrlar Open Library’dan, qolganlari admin paneldan yuklanadi
+- Kitob muqovalari: xorijiy nashrlar Open Library’dan, o‘zbek nashrlari `static/muqovalar/` papkasida; yangilari admin paneldan yuklanadi
 
 ## Ishga tushirish
 ```bash
@@ -37,5 +37,4 @@ GitHub Pages bu saytni ishlata olmaydi, chunki server kerak. Render, Railway yok
 ## Hali qilinmagan
 - Parolni tiklash va pochtani tasdiqlash
 - Kirish urinishlarini cheklash
-- Ba’zi kitoblarda muqova yo‘q: admin paneldan yuklanadi
 - Haqiqiy manzil, telefon va ijtimoiy tarmoq havolalari (hozir namuna)
